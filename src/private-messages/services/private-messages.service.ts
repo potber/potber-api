@@ -169,6 +169,7 @@ export class PrivateMessagesService {
    * @param folder The private message folder (inbound/outbound/system).
    * @returns The private message.
    */
+  // eslint-disable-next-line complexity -- grandfathered legacy hotspot; keep new code under threshold
   parseMessageListItem(
     html: string,
     folder: PrivateMessageFolder,
@@ -258,6 +259,7 @@ export class PrivateMessagesService {
    * @param html The HTML document.
    * @returns The private message.
    */
+  // eslint-disable-next-line complexity -- grandfathered legacy hotspot; keep new code under threshold
   parseMessage(id: string, html: string): PrivateMessageReadResource {
     const errorMatches = html.match(privateMessagesRegex.message.error);
     if (errorMatches) {

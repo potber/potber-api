@@ -31,6 +31,7 @@ export class ThreadsService {
    * @param session: The session object.
    * @param options (optional) More options.
    */
+  // eslint-disable-next-line complexity -- grandfathered legacy hotspot; keep new code under threshold
   async findById(
     id: string,
     session: SessionResource,
