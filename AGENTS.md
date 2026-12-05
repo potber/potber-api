@@ -15,8 +15,12 @@ Guidance for AI agents working in **potber-api** — a modern JSON REST API for 
 | Test | `npm test` |
 | Test (watch) | `npm run test:watch` |
 | Coverage | `npm run test:coverage` |
+| Duplication gate | `npm run duplication` (jscpd, threshold in `.jscpd.json`) |
+| Dead-code gate | `npm run dead-code` (knip, config in `knip.json`) |
 
-Node `v24` is required (see `.nvmrc`). CI (`.github/workflows/pull-request.yml`) runs **types**, **lint**, and **test-coverage** on every PR — run all three locally before pushing.
+Node `v24` is required (see `.nvmrc`). CI (`.github/workflows/pull-request.yml`) runs **types**, **lint**, **test-coverage**, and a **quality** job (**duplication** + **dead-code**) on every PR — run them locally before pushing. A Husky pre-commit hook runs `lint-staged` (eslint + prettier on staged files), `types`, and `dead-code` automatically.
+
+**Structural gates:** cyclomatic **complexity** is capped at 10 via the ESLint `complexity` rule (four legacy hotspots are grandfathered with inline `eslint-disable-next-line complexity` comments — do not add new ones); **duplication** must stay under 2%; **dead code / unused exports** must be zero. Delete dead code rather than leaving it.
 
 ## Architecture
 
