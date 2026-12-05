@@ -126,6 +126,7 @@ export class HttpService {
     },
   ): string {
     let payload = '';
+    // eslint-disable-next-line complexity -- grandfathered legacy hotspot; keep new code under threshold
     Object.keys(data).forEach((key, index) => {
       if (index >= 1) payload += '&';
       if (data[key]) {
