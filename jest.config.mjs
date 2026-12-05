@@ -34,6 +34,16 @@ const config = {
   ],
   collectCoverageFrom: ['src/**/*.(t|j)s', 'src/*app*.(t|j)s'],
   coverageDirectory: '../coverage',
+  // Regression floor set just below current coverage (70/53/71/70).
+  // Ratchet these up as coverage improves; they fail `test:coverage` if it drops.
+  coverageThreshold: {
+    global: {
+      statements: 68,
+      branches: 50,
+      functions: 68,
+      lines: 68,
+    },
+  },
   modulePathIgnorePatterns: [
     '/node_modules/',
     '/dist/',
