@@ -24,7 +24,8 @@
     "test:coverage": "jest --coverage",
     "test:debug": "node --inspect-brk ./node_modules/jest/bin/jest.js --runInBand",
     "update": "npx npm-check-updates -u",
-    "prepare": "husky"
+    "prepare": "husky",
+    "lint:check": "eslint \"{src,apps,libs,test}/**/*.ts\""
   },
   "lint-staged": {
     "*.ts": [

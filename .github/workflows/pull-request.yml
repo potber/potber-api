@@ -34,6 +34,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # The shared lint job runs `npm run lint` (with --fix), which silently
+      # passes auto-fixable errors. This step fails on them instead.
+      - name: Lint (no autofix)
+        run: npm run lint:check
       - name: Duplication gate
         run: npm run duplication
       - name: Dead-code gate
