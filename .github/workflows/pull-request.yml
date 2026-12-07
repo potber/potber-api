@@ -38,3 +38,24 @@ jobs:
         run: npm run duplication
       - name: Dead-code gate
         run: npm run dead-code
+
+  # Posts a coverage summary (with the change against the base branch) as a
+  # PR comment. Third-party action, pinned to the v2.3.1 commit because it
+  # gets write access to pull requests.
+  coverage-report:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: ArtiomTr/jest-coverage-report-action@262a7bb0b20c4d1d6b6b026af0f008f78da72788 # v2.3.1
+        with:
+          package-manager: npm
+          test-script: npx jest
+          annotations: none
