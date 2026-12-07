@@ -32,7 +32,9 @@ export const fakeRequest = (
   };
   const httpServer = app.getHttpServer();
   const request: supertest.Test =
-    supertest(httpServer)[method.toLowerCase()](url);
+    supertest(httpServer)[
+      method.toLowerCase() as 'get' | 'post' | 'put' | 'delete'
+    ](url);
   if (mockSession) {
     request.set('Mock-Session', JSON.stringify(mockSession));
   }

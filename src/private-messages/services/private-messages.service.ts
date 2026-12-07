@@ -125,11 +125,11 @@ export class PrivateMessagesService {
     },
   ): PrivateMessageReadResource[] {
     const messages: PrivateMessageReadResource[] = [];
-    const unreadMatches =
+    const unreadMatches: Iterable<RegExpMatchArray> =
       options?.unread !== false
         ? html.matchAll(privateMessagesRegex.list.rowUnread)
         : [];
-    const readMatches =
+    const readMatches: Iterable<RegExpMatchArray> =
       options?.unread !== true
         ? html.matchAll(privateMessagesRegex.list.rowRead)
         : [];

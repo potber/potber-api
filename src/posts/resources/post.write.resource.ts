@@ -53,8 +53,6 @@ export class PostWriteResource {
   disableEmojis: boolean = postProperties.disableEmojis.default;
 
   constructor(init: PostWriteResource) {
-    for (const key in init) {
-      this[key] = init[key];
-    }
+    Object.assign(this, init);
   }
 }

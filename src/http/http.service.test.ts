@@ -17,7 +17,7 @@ describe('Http | HttpService', () => {
       const data = {
         foo: 'bar',
         sentence: 'hello world',
-        empty: undefined,
+        empty: undefined as string | undefined,
         number: 123,
       };
       const expected = 'foo=bar&sentence=hello world&empty=&number=123';

@@ -126,12 +126,14 @@ export class HttpService {
     },
   ): string {
     let payload = '';
+    const fields = data as Record<string, unknown>;
     // eslint-disable-next-line complexity -- grandfathered legacy hotspot; keep new code under threshold
-    Object.keys(data).forEach((key, index) => {
+    Object.keys(fields).forEach((key, index) => {
       if (index >= 1) payload += '&';
-      if (data[key]) {
-        if (typeof data[key] === 'string' && options?.encode) {
-          let value = data[key];
+      const raw = fields[key];
+      if (raw) {
+        if (typeof raw === 'string' && options?.encode) {
+          let value = raw;
           if (options?.replaceUnsupportedCharacters) {
             value = this.encodingService.replaceUnsupportedCharacters(value);
           }
@@ -143,7 +145,7 @@ export class HttpService {
           }
           payload += `${key}=${value}`;
         } else {
-          payload += `${key}=${data[key]}`;
+          payload += `${key}=${raw}`;
         }
       } else {
         payload += `${key}=`;

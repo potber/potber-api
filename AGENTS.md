@@ -54,7 +54,7 @@ Request flow: **controller → service → `HttpService` → forum (HTML/XML) �
 
 - **The forum is an HTML/XML source, not a JSON API.** Services fetch raw forum responses via `HttpService` and parse them with `XmlJsService`. Upstream markup is brittle — prefer adding an MSW fixture + test over trusting the shape blindly.
 - **Encoding:** forum responses are ISO-8859-15. Use `HttpService` with `decode: true` (or `EncodingService`) rather than assuming UTF-8.
-- **TypeScript `strict` is intentionally off** (`strictNullChecks: false`, `noImplicitAny: false` in `tsconfig.json`). Do not rely on the compiler to catch null/undefined — guard explicitly. Do not silently add `any` (the lint rule is disabled, but keep usage near zero).
+- **TypeScript `strict` is not fully on.** `noImplicitAny` is enabled, but `strictNullChecks` is still `false` in `tsconfig.json`. Do not rely on the compiler to catch null/undefined — guard explicitly. Avoid explicit `any` (`no-explicit-any` warns; keep usage near zero).
 - **`user-configuration`** is optional: if `USER_CONFIG_DATABASE_URL` is unset, those routes return `503` and the rest of the API still works. It stores only opaque client-encrypted ciphertext — never send plaintext or keys to the API. Routes are rate-limited per user and per IP.
 - No database migrations — `user-configuration` uses libSQL and creates its table idempotently on startup.
 

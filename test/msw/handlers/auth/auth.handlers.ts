@@ -95,8 +95,4 @@ export const authHandlers = {
       }),
     ],
   },
-
-  session: {
-    success: [],
-  },
 };
