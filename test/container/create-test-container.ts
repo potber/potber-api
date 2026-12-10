@@ -35,10 +35,7 @@ import { TestContainer } from './test-container';
  */
 export async function createTestContainer(options: {
   imports?: (
-    | Type<any>
-    | DynamicModule
-    | Promise<DynamicModule>
-    | ForwardReference<any>
+    Type<any> | DynamicModule | Promise<DynamicModule> | ForwardReference<any>
   )[];
   providers?: Provider[];
   controllers?: Type<any>[];
