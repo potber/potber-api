@@ -11,6 +11,7 @@ import { SessionResource } from '../resources/session.resource';
 import { JwtService } from '@nestjs/jwt';
 import { JwtResource } from '../resources/jwt.resource';
 import { HttpService } from 'src/http/http.service';
+import { sanitizeError } from 'src/log/log.utils';
 import { XmlJsService } from 'src/xml-api/xml-js.service';
 import { EncodingService } from 'src/encoding/encoding.service';
 import { UsersService } from 'src/users/services/users.service';
@@ -62,7 +63,7 @@ export class AuthService {
     } catch (error) {
       Logger.warn(
         {
-          error,
+          ...sanitizeError(error),
           message: 'Login attempt failed.',
         },
         this.constructor.name,

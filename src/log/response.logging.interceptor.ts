@@ -6,6 +6,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
+import { sanitizeError } from 'src/log/log.utils';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 
@@ -52,7 +53,7 @@ export class ResponseLoggingInterceptor implements NestInterceptor {
           Logger.error(
             {
               duration_ms: new Date().getTime() - dateIn.getTime(),
-              error,
+              ...sanitizeError(error),
               message: 'Request failed.',
               method: req.method,
               path: req.path,
