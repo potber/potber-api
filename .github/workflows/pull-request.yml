@@ -20,9 +20,10 @@ jobs:
     with:
       node-version-file: .nvmrc
 
-  # Structural quality gates: block new code duplication (jscpd, threshold in
-  # .jscpd.json) and dead code / unused exports (knip, config in knip.json).
-  # Complexity is enforced by the `lint` job via the ESLint `complexity` rule.
+  # Quality gates: auto-fix-free lint, dependency audit (production
+  # dependencies only), code duplication (jscpd, threshold in .jscpd.json)
+  # and dead code / unused exports (knip, config in knip.json). Complexity
+  # is enforced by the `lint` job via the ESLint `complexity` rule.
   quality:
     runs-on: ubuntu-latest
     steps:
@@ -38,6 +39,8 @@ jobs:
       # passes auto-fixable errors. This step fails on them instead.
       - name: Lint (no autofix)
         run: npm run lint:check
+      - name: Dependency audit gate (production)
+        run: npm audit --omit=dev --audit-level=low
       - name: Duplication gate
         run: npm run duplication
       - name: Dead-code gate

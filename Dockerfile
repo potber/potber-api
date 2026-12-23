@@ -9,8 +9,8 @@ RUN apk add python3 make g++
 # A wildcard is used to ensure both package.json AND package-lock.json are copied
 COPY package*.json ./
 
-# Install app dependencies
-RUN npm install
+# Install app dependencies (reproducible: `npm ci` requires the lockfile)
+RUN npm ci
 
 # Bundle app source
 COPY . .
