@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { PrivateMessageReadResource } from '../resources/private-message.read.resource';
 import { forumConfig } from 'src/config/forum.config';
 import { HttpService } from 'src/http/http.service';
+import { sanitizeError } from 'src/log/log.utils';
 import { EncodingService } from 'src/encoding/encoding.service';
 import { SessionResource } from 'src/auth/resources/session.resource';
 import { privateMessagesRegex } from '../config/private-messages.regex';
@@ -139,7 +140,7 @@ export class PrivateMessagesService {
       } catch (error) {
         Logger.error(
           {
-            error,
+            ...sanitizeError(error),
             folder,
             message:
               'Unable to parse a private message header. The message will be skipped.',

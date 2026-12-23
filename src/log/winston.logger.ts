@@ -1,6 +1,40 @@
-import { WinstonModule } from 'nest-winston';
+import { WinstonLogger, WinstonModule } from 'nest-winston';
 import { appConfig } from 'src/config/app.config';
 import * as winston from 'winston';
+
+// nest-winston spreads an Error's own enumerable properties onto the top level
+// of a log record. For an axios error those include `config` (request headers
+// carrying the session cookie), `request` (a circular socket object) and
+// `response` (the upstream body). None of them may reach log output.
+const SENSITIVE_ERROR_FIELDS = ['config', 'request', 'response'] as const;
+
+const normalizeErrorField = (container: Record<string, unknown>) => {
+  if (!('error' in container)) return;
+
+  const error = container.error;
+  delete container.error;
+
+  if (error === undefined) return;
+
+  if (error instanceof Error) {
+    container.error_type = error.name;
+    container.error_message = error.message;
+
+    if (!container.stack && error.stack) {
+      container.stack = error.stack;
+    }
+
+    for (const field of SENSITIVE_ERROR_FIELDS) {
+      delete container[field];
+    }
+
+    return;
+  }
+
+  // Non-Error values can carry arbitrary payloads (e.g. request configs with
+  // session cookies) — never serialize them, only record that something was there.
+  container.error_type = 'unknown';
+};
 
 const normalizeNestMetadata = winston.format((info) => {
   if (Array.isArray(info.stack)) {
@@ -12,21 +46,19 @@ const normalizeNestMetadata = winston.format((info) => {
     }
   }
 
-  if (info.error instanceof Error) {
-    info.error_type = info.error.name;
-    info.error_message = info.error.message;
+  normalizeErrorField(info);
 
-    if (!info.stack && info.error.stack) {
-      info.stack = info.error.stack;
-    }
-
-    delete info.error;
+  // When the static logger is wired directly to winston (bypassing the
+  // nest-winston wrapper), the whole log payload is nested under
+  // `info.message` — normalize error fields there, too.
+  if (info.message && typeof info.message === 'object') {
+    normalizeErrorField(info.message as Record<string, unknown>);
   }
 
   return info;
 });
 
-export function createNestLogger() {
+export function createNestLogger(): WinstonLogger {
   const config = appConfig();
   const appName = config.name;
   const { level } = config.logging;
@@ -40,6 +72,8 @@ export function createNestLogger() {
     }),
   ];
 
+  // nest-winston types createLogger() as LoggerService, but it actually
+  // returns a WinstonLogger instance (see nest-winston winston.providers.js).
   return WinstonModule.createLogger({
     level,
     defaultMeta: {
@@ -51,5 +85,5 @@ export function createNestLogger() {
       normalizeNestMetadata(),
     ),
     transports,
-  });
+  }) as WinstonLogger;
 }
