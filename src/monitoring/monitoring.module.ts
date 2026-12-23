@@ -1,6 +1,9 @@
 import { Module } from '@nestjs/common';
 import { PrometheusModule } from '@willsoto/nestjs-prometheus';
-import { HttpTotalRequestsMetric } from './monitoring.metrics';
+import {
+  AuthLoginAttemptsMetric,
+  HttpTotalRequestsMetric,
+} from './monitoring.metrics';
 
 @Module({
   imports: [
@@ -10,7 +13,7 @@ import { HttpTotalRequestsMetric } from './monitoring.metrics';
       },
     }),
   ],
-  providers: [HttpTotalRequestsMetric],
-  exports: [HttpTotalRequestsMetric],
+  providers: [HttpTotalRequestsMetric, AuthLoginAttemptsMetric],
+  exports: [HttpTotalRequestsMetric, AuthLoginAttemptsMetric],
 })
 export class MonitoringModule {}

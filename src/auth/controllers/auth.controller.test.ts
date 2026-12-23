@@ -9,6 +9,8 @@ import { HttpModule } from 'src/http/http.module';
 import { authHandlers } from 'test/msw/handlers/auth/auth.handlers';
 import { defaultMockSession } from 'test/mocks/session';
 import { TestContainer, createTestContainer } from 'test/container';
+import { Counter } from 'prom-client';
+import { AuthLoginAttemptsMetric } from 'src/monitoring/monitoring.metrics';
 
 describe('Auth | AuthController', () => {
   let container: TestContainer;
@@ -17,7 +19,7 @@ describe('Auth | AuthController', () => {
     container = await createTestContainer({
       imports: [HttpModule, EncodingModule, XmlApiModule, UsersModule],
       controllers: [AuthController],
-      providers: [AuthService, UsersService],
+      providers: [AuthService, UsersService, AuthLoginAttemptsMetric],
       enableEndToEnd: true,
     });
   });
@@ -119,4 +121,55 @@ describe('Auth | AuthController', () => {
       });
     });
   });
+
+  describe('/auth/login metrics', () => {
+    it('should count a successful login attempt', async () => {
+      container.mockServer.use(...authHandlers.login.success);
+      const counter = loginAttemptsCounter();
+      const before = await outcomeCount(counter, 'success');
+
+      const request = fakeRequest(container.app, 'POST', '/auth/login');
+      await request.send({
+        username: 'Foo',
+        password: 'Bar',
+        lifetime: 3600,
+      });
+
+      expect(await outcomeCount(counter, 'success')).toBe(before + 1);
+    });
+
+    it('should count a wrong-credentials login attempt', async () => {
+      container.mockServer.use(...authHandlers.login.failure);
+      const counter = loginAttemptsCounter();
+      const before = await outcomeCount(counter, 'wrong_credentials');
+
+      const request = fakeRequest(container.app, 'POST', '/auth/login');
+      await request.send({
+        username: 'Foo',
+        password: 'Bar',
+        lifetime: 3600,
+      });
+
+      expect(await outcomeCount(counter, 'wrong_credentials')).toBe(before + 1);
+    });
+  });
+
+  function loginAttemptsCounter(): Counter<string> {
+    // The provider token is derived from the metric name by @willsoto's
+    // makeCounterProvider (`PROM_METRIC_` + uppercased name).
+    return container.module.get<Counter<string>>(
+      'PROM_METRIC_AUTH_LOGIN_ATTEMPTS_TOTAL',
+    );
+  }
+
+  async function outcomeCount(
+    counter: Counter<string>,
+    outcome: string,
+  ): Promise<number> {
+    const metric = await counter.get();
+    return (
+      metric.values.find((entry) => entry.labels.outcome === outcome)?.value ??
+      0
+    );
+  }
 });

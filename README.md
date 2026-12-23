@@ -73,6 +73,11 @@ CORS_ALLOWED_ORIGINS=http://localhost:4200
 # Minimum 32 characters, e.g. generated via `openssl rand -hex 32`.
 AUTH_JWT_SECRET=change-me-to-a-random-string-of-at-least-32-characters
 
+# Optional per-IP login rate limits (sliding window, per process).
+# Defaults: 10 attempts per 900000 ms (15 minutes).
+AUTH_LOGIN_RATE_LIMIT_WINDOW_MS=900000
+AUTH_LOGIN_RATE_LIMIT_MAX=10
+
 # Optional encrypted user-configuration sync (libSQL/Bunny Database)
 USER_CONFIG_DATABASE_URL=file:/data/local-user-configuration.db
 # Required for remote libSQL databases; omit for a local file URL.

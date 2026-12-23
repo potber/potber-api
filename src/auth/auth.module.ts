@@ -10,6 +10,7 @@ import { JwtStrategy } from './strategies/jwt.strategy';
 import { UsersModule } from 'src/users/users.module';
 import { appConfig } from 'src/config/app.config';
 import { corsConfig } from 'src/config/cors.config';
+import { MonitoringModule } from 'src/monitoring/monitoring.module';
 import { resolveJwtSecret } from './auth.utils';
 
 @Module({
@@ -21,6 +22,7 @@ import { resolveJwtSecret } from './auth.utils';
 
     EncodingModule,
     HttpModule,
+    MonitoringModule,
     XmlApiModule,
     JwtModule.registerAsync({
       useFactory: async (configService: ConfigService) => ({
