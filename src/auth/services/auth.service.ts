@@ -4,6 +4,8 @@ import {
   Logger,
   UnauthorizedException,
 } from '@nestjs/common';
+import { InjectMetric } from '@willsoto/nestjs-prometheus';
+import { Counter } from 'prom-client';
 import { forumConfig } from 'src/config/forum.config';
 import { authExceptions } from '../config/auth.exceptions';
 import { LoginResource } from '../resources/login.resource';
@@ -24,6 +26,8 @@ export class AuthService {
     private readonly jwtService: JwtService,
     private readonly encodingService: EncodingService,
     private readonly usersService: UsersService,
+    @InjectMetric('auth_login_attempts_total')
+    private readonly loginAttempts: Counter<string>,
   ) {}
 
   async login(loginResource: LoginResource): Promise<JwtResource> {
@@ -55,12 +59,14 @@ export class AuthService {
         },
         this.constructor.name,
       );
+      this.loginAttempts.inc({ outcome: 'success' });
       return {
         access_token: this.jwtService.sign(session, {
           expiresIn: lifetime,
         }),
       } as JwtResource;
     } catch (error) {
+      this.loginAttempts.inc({ outcome: this.loginFailureOutcome(error) });
       Logger.warn(
         {
           ...sanitizeError(error),
@@ -70,6 +76,21 @@ export class AuthService {
       );
       throw error;
     }
+  }
+
+  /**
+   * Classifies a failed login for the metrics outcome label. The shared
+   * exception instances are compared by identity because they are thrown
+   * and re-thrown unchanged.
+   */
+  private loginFailureOutcome(error: unknown): string {
+    if (error === authExceptions.login.wrongCredentials) {
+      return 'wrong_credentials';
+    }
+    if (error === authExceptions.login.lockedPermanently) {
+      return 'locked';
+    }
+    return 'error';
   }
 
   /**
