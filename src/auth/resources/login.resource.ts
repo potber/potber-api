@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsInt, IsString, MaxLength } from 'class-validator';
+import { IsInt, IsString, Max, MaxLength, Min } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class LoginResource {
@@ -27,5 +27,7 @@ export class LoginResource {
   })
   @Type(() => Number)
   @IsInt()
+  @Min(60)
+  @Max(31_536_000)
   lifetime: number;
 }

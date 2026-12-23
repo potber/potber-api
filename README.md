@@ -55,7 +55,7 @@ $ npm ci
 
 ### Setting up the environment
 
-The application expects a couple of environment variables to be set. In a local environment you may provide them by adding an `.env` file into the root folder and copying the following values. Note that `AUTH_JWT_SECRET` can be any kind of string. It will be used to sign the session JWT.
+The application expects a couple of environment variables to be set. In a local environment you may provide them by adding an `.env` file into the root folder and copying the following values. Note that `AUTH_JWT_SECRET` must be a string of at least 32 characters; the API refuses to start with a missing or shorter secret. It is used to sign the session JWT, so generate a sufficiently random value (e.g. `openssl rand -hex 32`).
 
 ```env
 # App
@@ -70,7 +70,8 @@ SWAGGER_TEST_THREAD_ID=219289
 CORS_ALLOWED_ORIGINS=http://localhost:4200
 
 # Authentication
-AUTH_JWT_SECRET=***
+# Minimum 32 characters, e.g. generated via `openssl rand -hex 32`.
+AUTH_JWT_SECRET=change-me-to-a-random-string-of-at-least-32-characters
 
 # Optional encrypted user-configuration sync (libSQL/Bunny Database)
 USER_CONFIG_DATABASE_URL=file:/data/local-user-configuration.db
