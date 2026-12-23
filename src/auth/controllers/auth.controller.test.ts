@@ -83,6 +83,20 @@ describe('Auth | AuthController', () => {
       expect(response.statusCode).toBe(200);
       expect(response.body.access_token).toBeDefined();
     });
+
+    it.each([
+      ['below the minimum', 30],
+      ['above the maximum', 31_536_001],
+      ['absurdly large (multi-millennium token)', 99_999_999_999],
+    ])('should reject a lifetime %s with 400', async (_label, lifetime) => {
+      const request = fakeRequest(container.app, 'POST', '/auth/login');
+      const response = await request.send({
+        username: 'Foo',
+        password: 'Bar',
+        lifetime,
+      });
+      expect(response.statusCode).toBe(400);
+    });
   });
 
   describe('/auth/session', () => {

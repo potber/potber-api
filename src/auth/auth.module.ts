@@ -10,6 +10,7 @@ import { JwtStrategy } from './strategies/jwt.strategy';
 import { UsersModule } from 'src/users/users.module';
 import { appConfig } from 'src/config/app.config';
 import { corsConfig } from 'src/config/cors.config';
+import { resolveJwtSecret } from './auth.utils';
 
 @Module({
   imports: [
@@ -23,7 +24,9 @@ import { corsConfig } from 'src/config/cors.config';
     XmlApiModule,
     JwtModule.registerAsync({
       useFactory: async (configService: ConfigService) => ({
-        secret: configService.get<string>('AUTH_JWT_SECRET'),
+        // Fail fast at boot when the signing secret is missing or too short;
+        // a weak secret would allow forging session JWTs.
+        secret: resolveJwtSecret(configService.get<string>('AUTH_JWT_SECRET')),
       }),
       inject: [ConfigService],
     }),
