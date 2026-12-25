@@ -25,6 +25,7 @@ import { ThreadsService } from '../services/threads.service';
 import { ThreadCreateResource } from '../resources/thread.create.resource';
 import { validationPipe } from 'src/validation/validation.pipe';
 import { ThreadsFindByIdQuery } from './queries/threads.find-by-id.query';
+import { ForumIdPipe } from 'src/validation/forum-id.pipe';
 
 @Controller('threads')
 @UsePipes(validationPipe)
@@ -80,7 +81,7 @@ export class ThreadsController {
   })
   @ApiException(() => Object.values(threadsExceptions.findById))
   async findById(
-    @Param('id') id: string,
+    @Param('id', ForumIdPipe) id: string,
     @Request() request: ExpressRequest,
     @Query() query: ThreadsFindByIdQuery,
   ): Promise<ThreadReadResource> {

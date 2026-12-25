@@ -30,6 +30,7 @@ import { privateMessagesExceptions } from '../config/private-messages.exceptions
 import { PrivateMessagesMoveToFolderResource } from '../resources/private-message.move-to-folder.resource';
 import { validationPipe } from 'src/validation/validation.pipe';
 import { PrivateMessageSendResource } from '../resources/private-message.send.resource';
+import { ForumIdPipe } from 'src/validation/forum-id.pipe';
 
 @Controller('privateMessages')
 @UsePipes(validationPipe)
@@ -100,7 +101,10 @@ export class PrivateMessagesController {
     type: PrivateMessageReadResource,
   })
   @ApiException(() => Object.values(privateMessagesExceptions.findById))
-  async findById(@Param('id') id: string, @Request() request: ExpressRequest) {
+  async findById(
+    @Param('id', ForumIdPipe) id: string,
+    @Request() request: ExpressRequest,
+  ) {
     return this.service.findById(id, request.user);
   }
 
@@ -121,7 +125,10 @@ export class PrivateMessagesController {
     type: PrivateMessageSendResource,
   })
   @ApiException(() => Object.values(privateMessagesExceptions.replyOrForward))
-  async respond(@Param('id') id: string, @Request() request: ExpressRequest) {
+  async respond(
+    @Param('id', ForumIdPipe) id: string,
+    @Request() request: ExpressRequest,
+  ) {
     return this.service.replyOrForward(id, request.user, {
       includeRecipientName: true,
     });
@@ -144,7 +151,10 @@ export class PrivateMessagesController {
     type: PrivateMessageSendResource,
   })
   @ApiException(() => Object.values(privateMessagesExceptions.replyOrForward))
-  async forward(@Param('id') id: string, @Request() request: ExpressRequest) {
+  async forward(
+    @Param('id', ForumIdPipe) id: string,
+    @Request() request: ExpressRequest,
+  ) {
     return this.service.replyOrForward(id, request.user);
   }
 
@@ -178,7 +188,7 @@ export class PrivateMessagesController {
   })
   @ApiException(() => Object.values(privateMessagesExceptions.markAsRead))
   async markAsUnread(
-    @Param('id') id: string,
+    @Param('id', ForumIdPipe) id: string,
     @Request() request: ExpressRequest,
   ) {
     return this.service.markAsUnread(id, request.user);
@@ -196,7 +206,7 @@ export class PrivateMessagesController {
   })
   @ApiException(() => Object.values(privateMessagesExceptions.markAsRead))
   async moveToFolder(
-    @Param('id') id: string,
+    @Param('id', ForumIdPipe) id: string,
     @Body() body: PrivateMessagesMoveToFolderResource,
     @Request() request: ExpressRequest,
   ) {
@@ -215,7 +225,10 @@ export class PrivateMessagesController {
       'The private message has been deleted or did not exist in the first place.',
   })
   @ApiException(() => Object.values(privateMessagesExceptions.delete))
-  async delete(@Param('id') id: string, @Request() request: ExpressRequest) {
+  async delete(
+    @Param('id', ForumIdPipe) id: string,
+    @Request() request: ExpressRequest,
+  ) {
     return this.service.delete(id, request.user);
   }
 }
