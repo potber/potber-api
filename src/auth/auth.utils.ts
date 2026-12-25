@@ -18,3 +18,13 @@ export function resolveJwtSecret(secret: string | undefined): string {
   }
   return secret;
 }
+
+/** Whether the URL points to mods.de or one of its subdomains via HTTPS. */
+export function isForumUrl(url: string): boolean {
+  if (!URL.canParse(url)) return false;
+  const { protocol, hostname } = new URL(url);
+  return (
+    protocol === 'https:' &&
+    (hostname === 'mods.de' || hostname.endsWith('.mods.de'))
+  );
+}

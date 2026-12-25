@@ -1,11 +1,7 @@
-import {
-  ForbiddenException,
-  Injectable,
-  Logger,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { ForbiddenException, Injectable, Logger } from '@nestjs/common';
 import { forumConfig } from 'src/config/forum.config';
 import { authExceptions } from '../config/auth.exceptions';
+import { isForumUrl } from '../auth.utils';
 import { LoginResource } from '../resources/login.resource';
 import { SessionResource } from '../resources/session.resource';
 import { JwtService } from '@nestjs/jwt';
@@ -94,11 +90,15 @@ export class AuthService {
    */
   getSessionCookieUrl(data: string): string {
     const iframeUriMatches = data.match(/(?:(<iframe\ssrc=')(.*?)?('))/);
-    if (iframeUriMatches && iframeUriMatches.length >= 3) {
-      return `https:${iframeUriMatches[2]}`;
-    } else {
+    if (!iframeUriMatches || iframeUriMatches.length < 3) {
       throw new Error('Unable to retrieve session cookie location.');
     }
+    const url = `https:${iframeUriMatches[2]}`;
+    // The URL comes from the response body, so never follow it to a foreign host.
+    if (!isForumUrl(url)) {
+      throw new Error('Session cookie location is not a forum URL.');
+    }
+    return url;
   }
 
   /**
@@ -143,7 +143,15 @@ export class AuthService {
       return session as SessionResource;
     } catch (error) {
       if (error instanceof ForbiddenException) throw error;
-      throw new UnauthorizedException(error.message);
+      // The original message may reveal internals, so it is only logged.
+      Logger.warn(
+        {
+          ...sanitizeError(error),
+          message: 'Session creation failed.',
+        },
+        this.constructor.name,
+      );
+      throw authExceptions.login.sessionCreationFailed;
     }
   }
 
