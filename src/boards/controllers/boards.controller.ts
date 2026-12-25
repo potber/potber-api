@@ -22,6 +22,7 @@ import { BoardsService } from '../services/boards.service';
 import { validationPipe } from 'src/validation/validation.pipe';
 import { BoardsFindByIdQuery } from './queries/boards.find-by-id.query';
 import { boardsExceptions } from '../config/boards.exceptions';
+import { ForumIdPipe } from 'src/validation/forum-id.pipe';
 
 @Controller('boards')
 @UsePipes(validationPipe)
@@ -56,7 +57,7 @@ export class BoardsController {
   })
   @ApiException(() => Object.values(boardsExceptions.findById))
   async findById(
-    @Param('id') id: string,
+    @Param('id', ForumIdPipe) id: string,
     @Request() request: any,
     @Query() query: BoardsFindByIdQuery,
   ): Promise<BoardResource> {

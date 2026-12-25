@@ -28,6 +28,7 @@ import { PostsService } from '../services/posts.services';
 import { PostQuoteResource } from '../resources/post.quote.resource';
 import { PostReportResource } from '../resources/post.report.resource';
 import { PostsFindByIdQuery } from './queries/posts.find-by-id.query';
+import { ForumIdPipe } from 'src/validation/forum-id.pipe';
 
 @Controller('posts')
 @UsePipes(validationPipe)
@@ -63,7 +64,7 @@ export class PostsController {
   })
   @ApiException(() => Object.values(postsExceptions.findById))
   async findById(
-    @Param('id') id: string,
+    @Param('id', ForumIdPipe) id: string,
     @Request() request: any,
     @Query() query: PostsFindByIdQuery,
   ): Promise<PostReadResource> {
@@ -89,7 +90,7 @@ export class PostsController {
   })
   @ApiException(() => Object.values(postsExceptions.quote))
   async quote(
-    @Param('id') id: string,
+    @Param('id', ForumIdPipe) id: string,
     @Request() request: any,
   ): Promise<PostQuoteResource> {
     return this.service.quote(id, request.user);
@@ -134,7 +135,7 @@ export class PostsController {
   })
   @ApiException(() => Object.values(postsExceptions.update))
   async update(
-    @Param('id') id: string,
+    @Param('id', ForumIdPipe) id: string,
     @Body() body: PostWriteResource,
     @Request() request: any,
   ) {
@@ -158,7 +159,7 @@ export class PostsController {
   })
   @ApiException(() => Object.values(postsExceptions.report))
   async report(
-    @Param('id') id: string,
+    @Param('id', ForumIdPipe) id: string,
     @Body() body: PostReportResource,
     @Request() request: any,
   ) {

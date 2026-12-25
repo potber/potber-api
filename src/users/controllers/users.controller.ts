@@ -9,6 +9,7 @@ import {
 import { usersExceptions } from '../config/users.exceptions';
 import { UserResource } from '../resources/user.resource';
 import { UsersService } from '../services/users.service';
+import { ForumIdPipe } from 'src/validation/forum-id.pipe';
 
 @Controller('users')
 @ApiTags('Users')
@@ -33,7 +34,7 @@ export class UsersController {
     type: UserResource,
   })
   @ApiException(() => Object.values(usersExceptions.findById))
-  async findById(@Param('id') id: string): Promise<UserResource> {
+  async findById(@Param('id', ForumIdPipe) id: string): Promise<UserResource> {
     return this.service.findById(id);
   }
 }

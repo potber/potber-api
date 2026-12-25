@@ -6,9 +6,9 @@ import { HttpService } from 'src/http/http.service';
 export class UsernamesService {
   constructor(private readonly httpService: HttpService) {}
   async findMany(startsWith?: string): Promise<string[]> {
-    const url = `${forumConfig.FORUM_URL}pm/async/usernames.php?v=${
-      startsWith ?? ''
-    }`;
+    const url = `${forumConfig.FORUM_URL}pm/async/usernames.php?v=${encodeURIComponent(
+      startsWith ?? '',
+    )}`;
     const { data } = await this.httpService.get(url);
     // Split and filter out empty values
     const usernames = data.split('\n').filter((username) => username);
