@@ -19,7 +19,6 @@ import { validationPipe } from 'src/validation/validation.pipe';
 import { authExceptions } from '../config/auth.exceptions';
 import { AuthService } from '../services/auth.service';
 import { JwtAuthGuard } from '../guards/jwt.guard';
-import { LoginRateLimitGuard } from '../guards/login-rate-limit.guard';
 import { JwtResource } from '../resources/jwt.resource';
 import { LoginResource } from '../resources/login.resource';
 import { SessionResource } from '../resources/session.resource';
@@ -32,7 +31,6 @@ export class AuthController {
 
   @Post('login')
   @HttpCode(200)
-  @UseGuards(LoginRateLimitGuard)
   @ApiOperation({
     summary: 'Sign into the board.',
     description: `Signs you into the board and returns an response body containing a JWT (https://jwt.io/). To terminate the session,
