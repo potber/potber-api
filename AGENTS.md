@@ -38,7 +38,7 @@ src/<domain>/
 
 Domains: `auth`, `boards`, `board-categories`, `bookmarks`, `posts`, `threads`, `private-messages`, `users`, `user-configuration`.
 
-Shared infrastructure: `http` (outgoing requests to the forum), `xml-api` (`xml-js.service` parses forum XML), `encoding` (ISO-8859-15 ↔ UTF-8), `log`, `monitoring` (Prometheus), `config`, `validation`, `utility`.
+Shared infrastructure: `http` (outgoing requests to the forum), `xml-api` (`xml-js.service` parses forum XML), `encoding` (ISO-8859-15 ↔ UTF-8), `log`, `config`, `validation`, `utility`.
 
 Request flow: **controller → service → `HttpService` → forum (HTML/XML) → `XmlJsService` parse → `*.resource.ts` DTO → JSON response.**
 
