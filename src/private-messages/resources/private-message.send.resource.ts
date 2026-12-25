@@ -27,6 +27,7 @@ export class PrivateMessageSendResource {
   @ApiProperty(privateMessageProperties.recipientName)
   @IsString()
   @IsNotEmpty()
+  @MaxLength(255)
   @Trim()
   recipientName: string;
 

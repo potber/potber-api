@@ -1,5 +1,6 @@
 import { ConfigService, ConfigType } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import {
@@ -11,16 +12,19 @@ import { Logger } from '@nestjs/common';
 import { ResponseLoggingInterceptor } from './log/response.logging.interceptor';
 import { AppConfig } from './config/app.config';
 import { CorsConfig } from './config/cors.config';
+import { applySecurityHeaders } from './config/security-headers';
 import { createNestLogger } from './log/winston.logger';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     logger: createNestLogger(),
   });
 
   const configService = app.get(ConfigService);
   const appConfig = configService.get<ConfigType<AppConfig>>('application');
   const corsConfig = configService.get<ConfigType<CorsConfig>>('cors');
+
+  applySecurityHeaders(app);
 
   // Set up CORS
   Logger.log(

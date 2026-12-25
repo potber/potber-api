@@ -52,6 +52,7 @@
     "class-validator": "0.15.1",
     "fast-xml-parser": "^5.10.1",
     "he": "^1.2.0",
+    "helmet": "^9.0.0",
     "nest-winston": "^1.10.2",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",

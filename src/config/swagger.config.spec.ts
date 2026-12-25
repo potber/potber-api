@@ -62,12 +62,9 @@ describe('Config | Swagger', () => {
   });
 
   it('should document 400 for routes that validate a forum id', () => {
-    // Bookmark ids are looked up in the user's bookmarks instead of being validated.
     const missing = getRoutes().filter(
       ({ name, statusCodes }) =>
-        name.includes('{id}') &&
-        !name.includes('/bookmarks/') &&
-        !statusCodes.includes('400'),
+        name.includes('{id}') && !statusCodes.includes('400'),
     );
     expect(namesOf(missing)).toEqual([]);
   });

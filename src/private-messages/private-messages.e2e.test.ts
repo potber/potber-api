@@ -420,6 +420,16 @@ describe('Private Messages | e2e', () => {
       expect(response.status).toBe(401);
     });
 
+    it('should return 400 due to a too long recipient name', async () => {
+      const request = fakeRequest(container.app, 'POST', '/privateMessages');
+      const response = await request.send({
+        recipientName: 'a'.repeat(256),
+        title: 'Hello World!',
+        content: 'This is Houston!',
+      });
+      expect(response.status).toBe(400);
+    });
+
     it('should return 400 due to missing title', async () => {
       const request = fakeRequest(container.app, 'POST', '/privateMessages');
       const response = await request.send({
