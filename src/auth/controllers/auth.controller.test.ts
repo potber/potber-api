@@ -55,6 +55,21 @@ describe('Auth | AuthController', () => {
       });
     });
 
+    // potber-auth logs users in server-side, so all of them share one IP address.
+    it('should not lock out users that share an IP address', async () => {
+      const login = () =>
+        fakeRequest(container.app, 'POST', '/auth/login').send({
+          username: 'Foo',
+          password: 'Bar',
+          lifetime: 3600,
+        });
+      container.mockServer.use(...authHandlers.login.failure);
+      for (let attempt = 0; attempt < 15; attempt++) await login();
+
+      container.mockServer.use(...authHandlers.login.success);
+      expect((await login()).statusCode).toBe(200);
+    });
+
     it('should fail with 403 if the user account has been locked permanently', async () => {
       container.mockServer.use(...authHandlers.login.lockedPermanently);
       const request = fakeRequest(container.app, 'POST', '/auth/login');
