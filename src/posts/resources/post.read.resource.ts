@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { UserResource } from 'src/users/resources/user.resource';
 import { postProperties } from './post.properties';
 
@@ -18,27 +18,27 @@ export class PostReadResource {
   @ApiProperty(postProperties.boardId)
   boardId: string;
 
-  @ApiProperty(postProperties.title)
+  @ApiPropertyOptional(postProperties.title)
   title?: string;
 
-  @ApiProperty(postProperties.icon)
+  @ApiPropertyOptional(postProperties.icon)
   icon?: string;
 
-  @ApiProperty(postProperties.message)
+  @ApiPropertyOptional(postProperties.message)
   message?: string;
 
-  @ApiProperty(postProperties.contentHidden)
+  @ApiPropertyOptional(postProperties.contentHidden)
   contentHidden?: boolean;
 
   @ApiProperty(postProperties.editedCount)
   editedCount: number;
 
-  @ApiProperty(postProperties.lastEdit)
+  @ApiPropertyOptional(postProperties.lastEdit)
   lastEdit?: {
     user: UserResource;
     date: Date;
   };
 
-  @ApiProperty(postProperties.avatarUrl)
+  @ApiPropertyOptional(postProperties.avatarUrl)
   avatarUrl?: string;
 }

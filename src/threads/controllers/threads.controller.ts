@@ -12,6 +12,7 @@ import {
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
+  ApiCreatedResponse,
   ApiOkResponse,
   ApiOperation,
   ApiParam,
@@ -47,12 +48,6 @@ export class ThreadsController {
     description: "The thread's id.",
     example: '219289',
     type: String,
-  })
-  @ApiQuery({
-    name: 'page',
-    description: "The page you'd like to get.",
-    required: false,
-    type: Number,
   })
   @ApiQuery({
     name: 'postId',
@@ -93,11 +88,11 @@ export class ThreadsController {
   @Post()
   @ApiOperation({
     summary: 'Creates a new thread.',
-    description: `reates a new thread.
+    description: `Creates a new thread.
     
     🔒 Protected`,
   })
-  @ApiOkResponse({
+  @ApiCreatedResponse({
     description: 'The created thread.',
     type: ThreadReadResource,
   })

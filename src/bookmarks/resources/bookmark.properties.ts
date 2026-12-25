@@ -32,6 +32,12 @@ export const bookmarkProperties = {
     },
   } as ApiPropertyOptions,
 
+  removeToken: {
+    description:
+      "The forum's token for removing the bookmark. Not needed for `DELETE /bookmarks/{id}`.",
+    example: '1234',
+  } as ApiPropertyOptions,
+
   board: {
     description:
       "The board's id and name that the bookmarked thread belongs to.",

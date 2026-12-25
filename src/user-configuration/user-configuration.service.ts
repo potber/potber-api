@@ -1,9 +1,5 @@
-import {
-  ConflictException,
-  Injectable,
-  NotFoundException,
-  ServiceUnavailableException,
-} from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
+import { userConfigurationExceptions } from './config/user-configuration.exceptions';
 import {
   UserConfigurationResource,
   UserConfigurationWriteResource,
@@ -21,7 +17,7 @@ export class UserConfigurationService {
     this.ensureConfigured();
     const configuration = await this.store.find(userId);
     if (!configuration) {
-      throw new NotFoundException('No synced user configuration exists.');
+      throw userConfigurationExceptions.find.notFound;
     }
     return this.toResource(configuration);
   }
@@ -33,9 +29,7 @@ export class UserConfigurationService {
     this.ensureConfigured();
     const result = await this.store.write(userId, value);
     if (result.status === 'conflict') {
-      throw new ConflictException(
-        'The synced user configuration has changed. Fetch and merge it before retrying.',
-      );
+      throw userConfigurationExceptions.write.conflict;
     }
     return this.toResource(result.configuration);
   }
@@ -47,9 +41,7 @@ export class UserConfigurationService {
 
   private ensureConfigured() {
     if (!this.store.configured) {
-      throw new ServiceUnavailableException(
-        'Encrypted user configuration sync is not configured.',
-      );
+      throw userConfigurationExceptions.find.notConfigured;
     }
   }
 

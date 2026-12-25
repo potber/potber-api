@@ -26,7 +26,7 @@ export const postProperties = {
   } as ApiPropertyOptions,
 
   boardId: {
-    description: 'The boad this post belongs to.',
+    description: 'The board this post belongs to.',
     example: '14',
   } as ApiPropertyOptions,
 

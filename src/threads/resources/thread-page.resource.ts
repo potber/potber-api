@@ -8,9 +8,14 @@ export class ThreadPageResource {
   @ApiProperty({ description: 'The total number of posts on this page.' })
   postCount: number;
 
-  @ApiProperty({ description: 'I honestly have no idea what this does.' })
+  @ApiProperty({
+    description: 'The offset of the page as reported by the forum.',
+  })
   offset: number;
 
-  @ApiProperty({ description: 'The posts on tuis page.' })
+  @ApiProperty({
+    description: 'The posts on this page.',
+    type: [PostReadResource],
+  })
   posts: PostReadResource[];
 }

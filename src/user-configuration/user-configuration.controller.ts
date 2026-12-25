@@ -17,12 +17,14 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
+import { ApiException } from '@nanogiants/nestjs-swagger-api-exception-decorator';
 import { JwtAuthGuard } from 'src/auth/guards/jwt.guard';
 import { SessionResource } from 'src/auth/resources/session.resource';
 import {
   UserConfigurationResource,
   UserConfigurationWriteResource,
 } from './resources/user-configuration.resource';
+import { userConfigurationExceptions } from './config/user-configuration.exceptions';
 import { UserConfigurationService } from './user-configuration.service';
 import { UserConfigurationRateLimitGuard } from './user-configuration-rate-limit.guard';
 
@@ -47,8 +49,15 @@ export class UserConfigurationController {
   @Get()
   @ApiOperation({
     summary: 'Returns the current user’s opaque encrypted configuration.',
+    description: `Returns the current user’s opaque encrypted configuration.
+    
+    🔒 Protected`,
   })
-  @ApiOkResponse({ type: UserConfigurationResource })
+  @ApiOkResponse({
+    description: 'The encrypted configuration.',
+    type: UserConfigurationResource,
+  })
+  @ApiException(() => Object.values(userConfigurationExceptions.find))
   find(@Request() request: AuthenticatedRequest) {
     return this.service.find(request.user.userId);
   }
@@ -56,8 +65,15 @@ export class UserConfigurationController {
   @Put()
   @ApiOperation({
     summary: 'Creates or replaces the current user’s encrypted configuration.',
+    description: `Creates or replaces the current user’s encrypted configuration. Send the last known revision as 'expectedRevision' when replacing it.
+    
+    🔒 Protected`,
   })
-  @ApiOkResponse({ type: UserConfigurationResource })
+  @ApiOkResponse({
+    description: 'The encrypted configuration.',
+    type: UserConfigurationResource,
+  })
+  @ApiException(() => Object.values(userConfigurationExceptions.write))
   write(
     @Body() body: UserConfigurationWriteResource,
     @Request() request: AuthenticatedRequest,
@@ -69,8 +85,14 @@ export class UserConfigurationController {
   @HttpCode(204)
   @ApiOperation({
     summary: 'Deletes the current user’s encrypted configuration.',
+    description: `Deletes the current user’s encrypted configuration.
+    
+    🔒 Protected`,
   })
-  @ApiNoContentResponse()
+  @ApiNoContentResponse({
+    description: 'The configuration was deleted or did not exist.',
+  })
+  @ApiException(() => Object.values(userConfigurationExceptions.delete))
   delete(@Request() request: AuthenticatedRequest) {
     return this.service.delete(request.user.userId);
   }

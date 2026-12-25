@@ -3,6 +3,7 @@ import { appExceptions } from 'src/config/app.exceptions';
 
 export const usersExceptions = {
   findById: {
+    validationFailure: appExceptions.validationFailure,
     notFound: new NotFoundException(),
     unknown: appExceptions.unknown,
   },

@@ -4,6 +4,36 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [3.6.1] - 2026-12-25
+
+### Fixed
+
+- Show the API version in Swagger
+- Document the actual response codes, error responses and optional fields in Swagger
+
+## [3.6.0] - 2026-12-25
+
+### Changed
+
+- Session lifetimes must be between one minute and one year
+- `AUTH_JWT_SECRET` must have at least 32 characters, otherwise the API does not start
+- Non-numeric ids are rejected with `400`
+
+### Removed
+
+- The `/metrics` endpoint
+
+### Fixed
+
+- Private message lists include unread messages when no `unread` filter is given
+- Senders and recipients with `https` profile links are no longer shown as 'System'
+- Session cookies no longer end up in error logs
+- Ids and the username search can no longer add parameters to forum requests
+
+### Chores
+
+- Update dependencies with known vulnerabilities
+
 ## [3.5.0] - 2026-08-13
 
 ### Added

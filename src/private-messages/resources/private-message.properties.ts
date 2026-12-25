@@ -46,7 +46,7 @@ export const privateMessageProperties = {
 
   sender: {
     description:
-      'The sender of the private message. Only provided for inbound messages.',
+      'The sender of the private message. Only provided for inbound and system messages.',
     example: { id: '1268185', name: 'Ameisenfutter' },
   } as ApiPropertyOptions,
 

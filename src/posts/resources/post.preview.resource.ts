@@ -1,9 +1,9 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { UserResource } from 'src/users/resources/user.resource';
 import { postProperties } from './post.properties';
 
 export class PostPreviewResource {
-  @ApiProperty(postProperties.icon)
+  @ApiPropertyOptional(postProperties.icon)
   icon?: string;
 
   @ApiProperty(postProperties.author)
