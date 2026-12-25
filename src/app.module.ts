@@ -17,7 +17,6 @@ import { ThreadsModule } from './threads/threads.module';
 import { UsersModule } from './users/users.module';
 import { PrivateMessagesModule } from './private-messages/private-messages.module';
 import { RequestLoggingMiddleware } from './log/request.logging.middleware';
-import { MonitoringModule } from './monitoring/monitoring.module';
 import { UserConfigurationModule } from './user-configuration/user-configuration.module';
 
 @Module({
@@ -25,7 +24,6 @@ import { UserConfigurationModule } from './user-configuration/user-configuration
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-    MonitoringModule,
     EncodingModule,
     HttpModule,
     AuthModule,

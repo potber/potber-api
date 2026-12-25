@@ -150,7 +150,8 @@ describe('Log | ResponseLoggingInterceptor', () => {
       );
     });
 
-    it.each(['/metrics', '/healthz'])('skips logging for %s', (originalUrl) => {
+    it('skips logging for /healthz', () => {
+      const originalUrl = '/healthz';
       const handle = jest.fn(() => of('data'));
 
       new ResponseLoggingInterceptor()

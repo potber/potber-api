@@ -16,10 +16,7 @@ export class ResponseLoggingInterceptor implements NestInterceptor {
     const req: Request = context.getArgByIndex(0);
     const res: Response = context.getArgByIndex(1);
 
-    if (
-      req.originalUrl.startsWith('/metrics') ||
-      req.originalUrl.startsWith('/healthz')
-    ) {
+    if (req.originalUrl.startsWith('/healthz')) {
       return next.handle();
     }
 
