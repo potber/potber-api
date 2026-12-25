@@ -4,9 +4,9 @@ export const privateMessagesRegex = {
     rowRead: /(?:<tr class="h">(.*)<\/tr>)/g,
     id: /(?:<a href='\?a=2&mid=(\d*)'>)/,
     title: /(?:<a href='\?a=2&mid=\d*'>(.*?)<\/a>)/,
-    recipientOrSenderId: /(?:<a href='http:\/\/my.mods.de\/(\d*)')/,
+    recipientOrSenderId: /(?:<a href='https?:\/\/my.mods.de\/(\d*)')/,
     recipientOrSenderName:
-      /(?:<a href='http:\/\/my.mods.de\/\d*' target='_blank'>(.*?)<\/a>)/,
+      /(?:<a href='https?:\/\/my.mods.de\/\d*' target='_blank'>(.*?)<\/a>)/,
     date: /(?:<td.*?style='width: 15%'>(.*)<\/td>)/,
     important: /alt='(Wichtige\sNachricht|Neue\swichtige\sNachricht)'/,
     unread: /alt='(Neue\sNachricht|Neue\swichtige\sNachricht)'/,
