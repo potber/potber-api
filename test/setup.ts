@@ -1,5 +1,8 @@
 import { TestContainer } from './container/test-container';
+import { blockRealNetwork } from './block-network';
 import * as crypto from 'crypto';
+
+const restoreNetwork = blockRealNetwork();
 
 beforeAll(() => {
   // Create a randomly-generated temporary secret for testing purposes
@@ -9,4 +12,8 @@ beforeAll(() => {
 afterEach(() => {
   TestContainer.destroy();
   jest.resetAllMocks();
+});
+
+afterAll(() => {
+  restoreNetwork();
 });
