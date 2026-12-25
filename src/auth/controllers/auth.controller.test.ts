@@ -9,6 +9,8 @@ import { HttpModule } from 'src/http/http.module';
 import { authHandlers } from 'test/msw/handlers/auth/auth.handlers';
 import { defaultMockSession } from 'test/mocks/session';
 import { TestContainer, createTestContainer } from 'test/container';
+import { http, HttpResponse } from 'msw';
+import { forumConfig } from 'src/config/forum.config';
 
 describe('Auth | AuthController', () => {
   let container: TestContainer;
@@ -53,6 +55,49 @@ describe('Auth | AuthController', () => {
         message: 'Login failed (possibly due to wrong credentials).',
         statusCode: 401,
       });
+    });
+
+    it.each([
+      '//evil.example/SSO.php',
+      '//forum.mods.de.evil.example/SSO.php',
+      '//evilmods.de/SSO.php',
+      '//forum.mods.de@evil.example/SSO.php',
+      '//127.0.0.1/SSO.php',
+      '/SSO.php',
+    ])('should not request a session cookie from %s', async (src) => {
+      const requestedHosts: string[] = [];
+      container.mockServer.use(
+        http.post(forumConfig.LOGIN_URL, () =>
+          HttpResponse.text(`Erfolgreich eingeloggt <iframe src='${src}'>`),
+        ),
+        http.get('*/SSO.php', ({ request }) => {
+          requestedHosts.push(new URL(request.url).host);
+          return new HttpResponse(null);
+        }),
+      );
+      const response = await fakeRequest(
+        container.app,
+        'POST',
+        '/auth/login',
+      ).send({ username: 'Foo', password: 'Bar', lifetime: 3600 });
+      expect(requestedHosts).toEqual([]);
+      expect(response.statusCode).toBe(500);
+    });
+
+    it('should not return internal error details', async () => {
+      container.mockServer.use(
+        http.get(`${forumConfig.API_URL}boards.php`, () =>
+          HttpResponse.text('', { status: 503 }),
+        ),
+        ...authHandlers.login.success,
+      );
+      const response = await fakeRequest(
+        container.app,
+        'POST',
+        '/auth/login',
+      ).send({ username: 'Foo', password: 'Bar', lifetime: 3600 });
+      expect(response.statusCode).toBe(401);
+      expect(response.body.message).toBe('Unable to create a session.');
     });
 
     // potber-auth logs users in server-side, so all of them share one IP address.
