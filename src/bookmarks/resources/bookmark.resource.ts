@@ -25,5 +25,6 @@ export class BookmarkResource {
     name: string;
   };
 
+  @ApiProperty(bookmarkProperties.removeToken)
   removeToken: string;
 }

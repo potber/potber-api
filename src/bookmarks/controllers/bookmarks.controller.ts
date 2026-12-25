@@ -11,6 +11,7 @@ import {
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
+  ApiCreatedResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
@@ -70,7 +71,7 @@ export class BookmarksController {
     
     🔒 Protected`,
   })
-  @ApiOkResponse({
+  @ApiCreatedResponse({
     description: 'The bookmark was created.',
     type: BookmarkResource,
   })

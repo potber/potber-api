@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { PostPreviewResource } from 'src/posts/resources/post.preview.resource';
 import { ThreadReadResource } from 'src/threads/resources/thread.read.resource';
 import { UserResource } from 'src/users/resources/user.resource';
@@ -13,10 +13,10 @@ export class BoardPageResource {
   @ApiProperty({ description: 'The number of global threads on that page.' })
   globalsCount: number;
 
-  @ApiProperty({ description: 'The total number of hreads on that page.' })
+  @ApiProperty({ description: 'The total number of threads on that page.' })
   threadsCount: number;
 
-  @ApiProperty({ description: 'The threads.' })
+  @ApiProperty({ description: 'The threads.', type: [ThreadReadResource] })
   threads: ThreadReadResource[];
 }
 
@@ -54,15 +54,19 @@ export class BoardResource {
   })
   categoryId: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description: "The board's most recent post.",
   })
   lastPost?: PostPreviewResource;
 
   // Not being handed out by the API when the 'boards.php' endpoint is called directly.
+  @ApiPropertyOptional({
+    description: "The board's moderators.",
+    type: [UserResource],
+  })
   moderators?: UserResource[];
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description: 'A single page of the board.',
     example: {
       number: 1,

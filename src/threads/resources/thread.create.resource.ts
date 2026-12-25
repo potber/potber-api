@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   IsBoolean,
@@ -15,7 +15,7 @@ import { postProperties } from 'src/posts/resources/post.properties';
 import { Trim } from 'src/utility/transformers/trim.transformer';
 
 export class OpeningPostResource {
-  @ApiProperty({
+  @ApiPropertyOptional({
     description:
       "The opening post's title. Acts as the thread's subtitle. Can be empty.",
     example: "It's a lot of fun!",
@@ -27,7 +27,7 @@ export class OpeningPostResource {
   @IsOptional()
   title?: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description: "The opening posts's icon. Acts as the thread's icon.",
     example: '37',
     required: false,
@@ -44,17 +44,17 @@ export class OpeningPostResource {
   @MaxLength(15000)
   message: string;
 
-  @ApiProperty(postProperties.convertUrls)
+  @ApiPropertyOptional(postProperties.convertUrls)
   @IsOptional()
   @IsBoolean()
   convertUrls?: boolean = postProperties.convertUrls.default;
 
-  @ApiProperty(postProperties.disableBbCode)
+  @ApiPropertyOptional(postProperties.disableBbCode)
   @IsOptional()
   @IsBoolean()
   disableBbCode?: boolean = postProperties.disableBbCode.default;
 
-  @ApiProperty(postProperties.disableEmojis)
+  @ApiPropertyOptional(postProperties.disableEmojis)
   @IsOptional()
   @IsBoolean()
   disableEmojis?: boolean = postProperties.disableEmojis.default;
@@ -78,7 +78,7 @@ export class ThreadCreateResource {
   @MaxLength(255)
   title: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description: "The thread's tags.",
     example: ['potber', 'potber-api'],
     required: false,

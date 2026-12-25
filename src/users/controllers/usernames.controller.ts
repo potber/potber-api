@@ -20,7 +20,9 @@ export class UsernamesController {
   @Get()
   @ApiOperation({
     summary: 'Returns a filterable list of usernames.',
-    description: `Returns a list of usernames that start with the given value. Will return a maximum of 20 usernames.`,
+    description: `Returns a list of usernames that start with the given value. Will return a maximum of 20 usernames.
+    
+    🔓 Open Access`,
   })
   @ApiQuery({
     name: 'startsWith',

@@ -13,6 +13,7 @@ import {
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
+  ApiCreatedResponse,
   ApiOkResponse,
   ApiOperation,
   ApiParam,
@@ -41,7 +42,7 @@ export class PostsController {
   @Get(':id')
   @ApiOperation({
     summary: 'Gets a specific post by its thread and post ids.',
-    description: `Gets a specific post by its thread and post ids. The thead id is required since the forum unfortunately offers no way of retrieving a post without it.
+    description: `Gets a specific post by its thread and post ids. The thread id is required since the forum unfortunately offers no way of retrieving a post without it.
     
     🔒 Protected`,
   })
@@ -74,7 +75,7 @@ export class PostsController {
   @Get(':id/quote')
   @ApiOperation({
     summary: 'Quote a specific post.',
-    description: `Quote a specific post. Will return the message of the specific post in qutoe tags.
+    description: `Quote a specific post. Will return the message of the specific post in quote tags.
     
     🔒 Protected`,
   })
@@ -103,8 +104,8 @@ export class PostsController {
     
     🔒 Protected`,
   })
-  @ApiOkResponse({
-    description: 'Some details that lead to the newly created post.',
+  @ApiCreatedResponse({
+    description: 'The created post.',
     type: PostReadResource,
   })
   @ApiException(() => Object.values(postsExceptions.create))
@@ -130,7 +131,7 @@ export class PostsController {
     type: String,
   })
   @ApiOkResponse({
-    description: 'Some details that lead to the newly created post.',
+    description: 'The updated post.',
     type: PostReadResource,
   })
   @ApiException(() => Object.values(postsExceptions.update))
@@ -154,7 +155,7 @@ export class PostsController {
     description: "The post's id.",
     type: String,
   })
-  @ApiOkResponse({
+  @ApiCreatedResponse({
     description: 'The post has been reported successfully.',
   })
   @ApiException(() => Object.values(postsExceptions.report))

@@ -22,6 +22,7 @@ export class BoardCategoryResource {
 
   @ApiProperty({
     description: 'The boards in this board category.',
+    type: [BoardResource],
     example: [
       {
         id: '14',

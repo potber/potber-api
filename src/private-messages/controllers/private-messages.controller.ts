@@ -14,6 +14,7 @@ import {
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
+  ApiCreatedResponse,
   ApiOkResponse,
   ApiOperation,
   ApiParam,
@@ -137,7 +138,7 @@ export class PrivateMessagesController {
   @Get(':id/forward')
   @ApiOperation({
     summary: 'Returns a basic body for forwarding the given private message.',
-    description: `Returns a basic body for fowardingthe given private message. Use this if you want to prefill a form and allow a user to forward a private message. Works essentially the same as '/privateMessages/{id}/reply', but doesn't prefill the name of the recipient.
+    description: `Returns a basic body for forwarding the given private message. Use this if you want to prefill a form and allow a user to forward a private message. Works essentially the same as '/privateMessages/{id}/reply', but doesn't prefill the name of the recipient.
     
     🔒 Protected`,
   })
@@ -165,7 +166,7 @@ export class PrivateMessagesController {
     
     🔒 Protected`,
   })
-  @ApiOkResponse({
+  @ApiCreatedResponse({
     description: 'The private message has been sent.',
   })
   @ApiException(() => Object.values(privateMessagesExceptions.send))
@@ -202,9 +203,9 @@ export class PrivateMessagesController {
     🔒 Protected`,
   })
   @ApiOkResponse({
-    description: 'The private message has been marked as unread.',
+    description: 'The private message has been moved.',
   })
-  @ApiException(() => Object.values(privateMessagesExceptions.markAsRead))
+  @ApiException(() => Object.values(privateMessagesExceptions.moveToFolder))
   async moveToFolder(
     @Param('id', ForumIdPipe) id: string,
     @Body() body: PrivateMessagesMoveToFolderResource,
@@ -215,8 +216,8 @@ export class PrivateMessagesController {
 
   @Delete(':id')
   @ApiOperation({
-    summary: 'Deletes a private mssage.',
-    description: `Deletes a private mssage.
+    summary: 'Deletes a private message.',
+    description: `Deletes a private message.
     
     🔒 Protected`,
   })

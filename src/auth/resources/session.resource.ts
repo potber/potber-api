@@ -22,12 +22,12 @@ export class SessionResource {
   cookie: string;
 
   @ApiProperty({
-    description: 'When the JWT has been issued.',
+    description: 'When the JWT has been issued (Unix timestamp in seconds).',
   })
   iat: number;
 
   @ApiProperty({
-    description: 'When the JWT will expire.',
+    description: 'When the JWT will expire (Unix timestamp in seconds).',
   })
   exp: number;
 }

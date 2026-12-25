@@ -9,7 +9,7 @@ export const authExceptions = {
       'Login failed (possibly due to wrong credentials).',
     ),
     lockedPermanently: new ForbiddenException(
-      'The account has been locked permanently. potber-api does not support permenently locked accounts logging in.',
+      'The account has been locked permanently. potber-api does not support permanently locked accounts logging in.',
     ),
   },
   validate: {

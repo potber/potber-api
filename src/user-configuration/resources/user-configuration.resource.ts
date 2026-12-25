@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   IsBase64,
   IsInt,
@@ -35,7 +35,7 @@ export class UserConfigurationWriteResource {
   @MaxLength(65536)
   ciphertext: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description:
       'The last revision observed by the client. Omit only when creating the first revision.',
     required: false,
