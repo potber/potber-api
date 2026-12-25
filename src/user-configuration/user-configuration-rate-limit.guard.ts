@@ -1,13 +1,12 @@
 import {
   CanActivate,
   ExecutionContext,
-  HttpException,
-  HttpStatus,
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { Request, Response } from 'express';
+import { userConfigurationExceptions } from './config/user-configuration.exceptions';
 import type { SessionResource } from 'src/auth/resources/session.resource';
 
 interface AuthenticatedRequest extends Request {
@@ -85,10 +84,7 @@ export class UserConfigurationRateLimitGuard implements CanActivate {
     const retryAfterMs = Math.max(userRetryAfter, ipRetryAfter);
     if (retryAfterMs > 0) {
       response.setHeader('Retry-After', Math.ceil(retryAfterMs / 1000));
-      throw new HttpException(
-        'User configuration rate limit exceeded.',
-        HttpStatus.TOO_MANY_REQUESTS,
-      );
+      throw userConfigurationExceptions.find.tooManyRequests;
     }
     return true;
   }

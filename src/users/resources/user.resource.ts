@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class UserResource {
   @ApiProperty({
@@ -7,59 +7,59 @@ export class UserResource {
   })
   id: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description:
       "The user's name. Can be undefined if the user has been deleted.",
     example: 'Ameisenfutter',
   })
   name?: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description:
       "The user's avatar url. Can be undefined if the user has been deleted.",
     example: './avatare/upload/U1268185--small.png',
   })
   avatarUrl?: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description: "The user's rank.",
     example: 'Spamkönig',
   })
   rank?: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description:
       "When the user has logged in last. Information might be private depending on user's settings. Schema is 'dd.mm.yyyy hh:mm' without timezone information. Timezone is always 'Europe/Berlin' (CET or CEST).",
     example: '02.04.2023 13:55',
   })
   lastLogin?: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description:
       "The user's activity. Information might be private depending on user's settings.",
     example: 'online',
   })
   activity?: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description: "The user's status.",
     example: 'aktiv',
   })
   status?: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description: "The age of the user's account.",
     example: '15.10.2007 19:44 (5755 Tage)',
   })
   age?: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description:
       "The group id. This probably encodes the user's role, but that's not certain.",
   })
   groupId?: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description:
       'Whether the user account has been locked (temporarily or permanently).',
   })

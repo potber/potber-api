@@ -127,7 +127,7 @@ describe('Auth | AuthController', () => {
       expect(response.body).toStrictEqual({
         error: 'Forbidden',
         message:
-          'The account has been locked permanently. potber-api does not support permenently locked accounts logging in.',
+          'The account has been locked permanently. potber-api does not support permanently locked accounts logging in.',
         statusCode: 403,
       });
     });

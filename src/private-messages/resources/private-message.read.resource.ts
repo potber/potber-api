@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { privateMessageProperties } from './private-message.properties';
 import { UserResource } from 'src/users/resources/user.resource';
 import { PrivateMessageFolder } from '../types';
@@ -26,12 +26,12 @@ export class PrivateMessageReadResource {
   @ApiProperty(privateMessageProperties.important)
   important: boolean;
 
-  @ApiProperty(privateMessageProperties.recipient)
+  @ApiPropertyOptional(privateMessageProperties.recipient)
   recipient?: UserResource;
 
-  @ApiProperty(privateMessageProperties.sender)
+  @ApiPropertyOptional(privateMessageProperties.sender)
   sender?: UserResource;
 
-  @ApiProperty(privateMessageProperties.content)
+  @ApiPropertyOptional(privateMessageProperties.content)
   content?: string;
 }

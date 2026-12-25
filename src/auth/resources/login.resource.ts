@@ -21,9 +21,11 @@ export class LoginResource {
 
   @ApiProperty({
     description:
-      'The session lifetime. Example values are 3600 (one hour), 86400 (one day), 604800 (one month) or 31536000 (one year).',
-    examples: [3600, 86400, 604800, 31536000],
-    default: 86400,
+      'The session lifetime in seconds. Must be between 60 (one minute) and 31536000 (one year). Other examples are 3600 (one hour), 86400 (one day) and 604800 (one week).',
+    example: 86400,
+    minimum: 60,
+    maximum: 31_536_000,
+    type: 'integer',
   })
   @Type(() => Number)
   @IsInt()

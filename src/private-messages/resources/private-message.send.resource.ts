@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { privateMessageProperties } from './private-message.properties';
 import {
   IsBoolean,
@@ -30,7 +30,7 @@ export class PrivateMessageSendResource {
   @Trim()
   recipientName: string;
 
-  @ApiProperty(privateMessageProperties.saveCopy)
+  @ApiPropertyOptional(privateMessageProperties.saveCopy)
   @IsBoolean()
   @IsOptional()
   saveCopy?: boolean;

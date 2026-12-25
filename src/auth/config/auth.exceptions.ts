@@ -12,7 +12,7 @@ export const authExceptions = {
       'Unable to create a session.',
     ),
     lockedPermanently: new ForbiddenException(
-      'The account has been locked permanently. potber-api does not support permenently locked accounts logging in.',
+      'The account has been locked permanently. potber-api does not support permanently locked accounts logging in.',
     ),
   },
   validate: {

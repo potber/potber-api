@@ -17,6 +17,7 @@ export const bookmarksExceptions = {
   },
   delete: {
     unauthorized: appExceptions.unauthorized,
+    notFound: appExceptions.notFound,
     unknown: appExceptions.unknown,
   },
 };

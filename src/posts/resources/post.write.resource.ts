@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   IsBoolean,
   IsIn,
@@ -17,14 +17,14 @@ export class PostWriteResource {
   @IsNumberString()
   threadId: string;
 
-  @ApiProperty(postProperties.title)
+  @ApiPropertyOptional(postProperties.title)
   @IsString()
   @Trim()
   @IsOptional()
   @MaxLength(255)
   title?: string;
 
-  @ApiProperty(postProperties.icon)
+  @ApiPropertyOptional(postProperties.icon)
   @IsNumberString()
   @IsIn(postIcons)
   @IsOptional()

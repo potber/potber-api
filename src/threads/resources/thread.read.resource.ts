@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { PostPreviewResource } from 'src/posts/resources/post.preview.resource';
 import { ThreadPageResource } from './thread-page.resource';
 
@@ -72,7 +72,7 @@ export class ThreadReadResource {
   })
   boardId: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description: "The thread's opening post.",
     example: {
       author: {
@@ -88,7 +88,7 @@ export class ThreadReadResource {
   firstPost?: PostPreviewResource;
 
   // The last post is not being handed out when the 'threads.php' endpoint is called directly.
-  @ApiProperty({
+  @ApiPropertyOptional({
     description: "The thread's most recent post.",
     example: {
       author: {
@@ -102,7 +102,7 @@ export class ThreadReadResource {
   })
   lastPost?: PostPreviewResource;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     description: "The thread's current page.",
     example: {
       number: 1,
