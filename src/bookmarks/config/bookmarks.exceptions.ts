@@ -14,7 +14,9 @@ export const bookmarksExceptions = {
     validationFailure: appExceptions.validationFailure,
     unauthorized: appExceptions.unauthorized,
     unknown: appExceptions.unknown,
-    invalidPost: new BadRequestException(['post does not exist']),
+    invalidPost: new BadRequestException([
+      'post does not exist or cannot be bookmarked',
+    ]),
   },
   delete: {
     validationFailure: appExceptions.validationFailure,

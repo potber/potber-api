@@ -146,6 +146,7 @@ export class BookmarksService {
       newBookmark.threadId,
       session,
     );
+    if (!token) return this.findExisting(newBookmark, session);
     const url = buildForumUrl('async/set-bookmark.php', {
       PID: newBookmark.postId,
       token,
@@ -179,11 +180,32 @@ export class BookmarksService {
     return bookmark;
   }
 
+  /**
+   * Returns the bookmark if it is already set on the given post. The forum does not
+   * offer a token for those posts.
+   */
+  private async findExisting(
+    { postId, threadId }: BookmarkCreateResource,
+    session: SessionResource,
+  ): Promise<BookmarkResource> {
+    const bookmarks = await this.findAll(session);
+    const bookmark = bookmarks?.find(
+      (bookmark) =>
+        bookmark.postId === postId && bookmark.thread.id === threadId,
+    );
+    if (!bookmark) throw bookmarksExceptions.create.invalidPost;
+    return bookmark;
+  }
+
+  /**
+   * Returns the token that is required to set a bookmark, or undefined if the forum
+   * does not offer one for the post.
+   */
   async getCreateToken(
     postId: string,
     threadId: string,
     session: SessionResource,
-  ) {
+  ): Promise<string | undefined> {
     const url = buildForumUrl('thread.php', {
       TID: threadId,
       PID: postId,
@@ -194,12 +216,7 @@ export class BookmarksService {
     const regex = new RegExp(
       `(?:(setBookmark\\(${escapeRegExp(postId)}, ')([0-9a-f]*)')`,
     );
-    const tokenMatches = data.match(regex);
-    if (tokenMatches && tokenMatches.length >= 3) {
-      return tokenMatches[2];
-    } else {
-      throw bookmarksExceptions.create.invalidPost;
-    }
+    return data.match(regex)?.[2];
   }
 
   /**
