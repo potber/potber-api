@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 - Show the API version in Swagger
 - Document the actual response codes, error responses and optional fields in Swagger
+- Only fetch the session cookie from `mods.de` hosts during login
+- Failed logins no longer return internal error messages
+- Invalid bookmark requests and too long recipient names are rejected with `400`
+- Send security headers with every response
 
 ## [3.6.0] - 2026-12-25
 

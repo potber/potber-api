@@ -8,6 +8,7 @@ import {
   Post,
   Request,
   UseGuards,
+  UsePipes,
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
@@ -22,8 +23,11 @@ import { BookmarkCreateResource } from '../resources/bookmark.create.resource';
 import { BookmarkResource } from '../resources/bookmark.resource';
 import { BookmarksSummaryResource } from '../resources/bookmarks-summary.resource';
 import { BookmarksService } from '../services/bookmarks.service';
+import { ForumIdPipe } from 'src/validation/forum-id.pipe';
+import { validationPipe } from 'src/validation/validation.pipe';
 
 @Controller('bookmarks')
+@UsePipes(validationPipe)
 @ApiTags('Bookmarks')
 @UseGuards(JwtAuthGuard)
 @ApiBearerAuth('access-token')
@@ -92,7 +96,7 @@ export class BookmarksController {
   })
   @ApiException(() => Object.values(bookmarksExceptions.delete))
   async delete(
-    @Param('id') id: string,
+    @Param('id', ForumIdPipe) id: string,
     @Request() request: any,
   ): Promise<void> {
     return this.service.delete(id, request.user);
