@@ -500,7 +500,7 @@ export class PrivateMessagesService {
         subj: message.title,
         msg: message.content,
         mf_sc: message.saveCopy ? '1' : '0',
-        submit: 'Senden+%BB',
+        submit: 'Senden »',
       },
       {
         encode: true,

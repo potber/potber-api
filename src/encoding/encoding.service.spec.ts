@@ -45,6 +45,27 @@ describe('Encoding | EncodingService', () => {
     });
   });
 
+  describe('percent signs', () => {
+    /** Decodes a form value like the forum does. */
+    const receive = (value: string) =>
+      value.replace(/%([0-9a-f]{2})/gi, (_match, hex) =>
+        String.fromCharCode(parseInt(hex, 16)),
+      );
+
+    it.each([
+      'https://example.com/a%20b?c=%C3%BC',
+      '100%',
+      '100%25',
+      'p%41ss&w+rd',
+      '%26 & %2B +',
+    ])('should reach the forum unchanged: %p', (input) => {
+      expect(receive(encodingService.encodeText(input))).toBe(input);
+      expect(receive(encodingService.encodeLoginCredentials(input))).toBe(
+        input,
+      );
+    });
+  });
+
   describe('decodeText', () => {
     it('should properly decode a string containing special characters', () => {
       const input = '[potber]&auml;&ouml;&uuml;&sup2;&#129409;';
