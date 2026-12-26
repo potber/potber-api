@@ -19,7 +19,7 @@ Guidance for AI agents working in **potber-api** — a modern JSON REST API for 
 | Duplication gate | `npm run duplication` (jscpd, threshold in `.jscpd.json`) |
 | Dead-code gate | `npm run dead-code` (knip, config in `knip.json`) |
 
-Node `v24` is required (see `.nvmrc`). CI (`.github/workflows/pull-request.yml`) runs **types**, **lint**, **test-coverage**, and a **quality** job (**lint:check** + **duplication** + **dead-code**) on every PR — run them locally before pushing. A Husky pre-commit hook runs `lint-staged` (eslint + prettier on staged files), `types`, and `dead-code` automatically.
+Node `v24` is required (see `.nvmrc`). CI (`.github/workflows/pull-request.yml`) runs **types**, **lint**, **test-coverage**, a **quality** job (**lint:check** + `npm audit --omit=dev` + **duplication** + **dead-code**), an **image** job (builds and starts the container) and **CodeQL** on every PR. All of them must pass before merging to `main` — run them locally before pushing. A Husky pre-commit hook runs `lint-staged` (eslint + prettier on staged files), `types`, and `dead-code` automatically.
 
 **Structural gates:** cyclomatic **complexity** is capped at 10 via the ESLint `complexity` rule (four legacy hotspots are grandfathered with inline `eslint-disable-next-line complexity` comments — do not add new ones); **duplication** must stay under 2%; **dead code / unused exports** must be zero. Delete dead code rather than leaving it.
 
@@ -50,9 +50,13 @@ Request flow: **controller → service → `HttpService` → forum (HTML/XML) �
 - Response shapes are **classes in `resources/`** decorated with `@ApiProperty` — this is also the OpenAPI source of truth. Add/maintain Swagger decorators when changing response shapes.
 - Most routes are **protected** (`JwtAuthGuard`); document access with `🔒 Protected` / `🔓 Open Access` in the `@ApiOperation` description, matching existing routes.
 - Validate all inbound data with `class-validator` DTOs through the shared `validationPipe` (`src/validation/validation.pipe.ts`).
+- Validate forum ids in route params with `ForumIdPipe` (`@Param('id', ForumIdPipe)`) and encode free text before putting either into a forum URL. Otherwise callers can add parameters to forum requests.
 
 ## Gotchas
 
+- **Never log raw errors.** Axios errors contain session cookies; use `sanitizeError` (`src/log/log.utils.ts`).
+- **`posts` and `threads` depend on each other.** `PostsService` resolves `ThreadsService` lazily via `THREADS_SERVICE`; don't import it directly.
+- **Client IPs are not reliable.** potber-auth logs users in from its server and the API runs behind Bunny's CDN, so many users can share one IP.
 - **The forum is an HTML/XML source, not a JSON API.** Services fetch raw forum responses via `HttpService` and parse them with `XmlJsService`. Upstream markup is brittle — prefer adding an MSW fixture + test over trusting the shape blindly.
 - **Encoding:** forum responses are ISO-8859-15. Use `HttpService` with `decode: true` (or `EncodingService`) rather than assuming UTF-8.
 - **TypeScript `strict` is not fully on.** `noImplicitAny` is enabled, but `strictNullChecks` is still `false` in `tsconfig.json`. Do not rely on the compiler to catch null/undefined — guard explicitly. Avoid explicit `any` (`no-explicit-any` warns; keep usage near zero).
@@ -61,10 +65,12 @@ Request flow: **controller → service → `HttpService` → forum (HTML/XML) �
 
 ## Testing
 
-- Jest + SWC. Tests live next to source as `*.spec.ts`; the harness is in `test/`.
+- Jest + SWC. Tests live next to source as `*.spec.ts` or `*.test.ts`; the harness is in `test/`. Never put tests below a `resources/` directory: Jest ignores it.
+- Real network access is blocked in tests. The mock server stops after each test, so create the container in `beforeEach`, not `beforeAll`.
+- `src/config/swagger.config.spec.ts` checks the generated API docs for every route.
 - Upstream forum calls are mocked with **MSW** (`test/msw/handlers/...`) using recorded HTML/XML fixtures. Tests boot real NestJS modules via `Test.createTestingModule` — prefer this integration style over hand-stubbing collaborators.
 - When adding behavior that hits the forum, add/extend an MSW handler fixture rather than mocking the service.
 
 ## Environment
 
-Local dev needs a `.env` (see the Development section of `README.md` for the full list). Minimum: `APP_PORT`, `APP_CLIENT_URL`, `APP_API_URL`, `CORS_ALLOWED_ORIGINS`, `AUTH_JWT_SECRET`.
+Local dev needs a `.env` (see the Development section of `README.md` for the full list). Minimum: `APP_PORT`, `APP_CLIENT_URL`, `APP_API_URL`, `CORS_ALLOWED_ORIGINS`, `AUTH_JWT_SECRET` (at least 32 characters, or the API does not start).

@@ -7,9 +7,6 @@ async function login() {
     lifetime: 86400,
   });
 
-  if (loginResponse.statusCode >= 400) {
-    throw new Error('The login failed. Did you enter wrong credentials?');
-  }
   console.log('Login successful.');
   const { access_token } = loginResponse.data;
 
@@ -22,11 +19,6 @@ async function login() {
       },
     },
   );
-  if (sessionResponse.statusCode >= 400) {
-    throw new Error(
-      'Unable to retrieve session. Did your session token expire?',
-    );
-  }
 
   // See: https://api.potber.de/swagger#/Authentication/AuthController_session
   const session = sessionResponse.data;
@@ -49,4 +41,11 @@ async function login() {
   }
 }
 
-login();
+// axios rejects for every response with a status code of 400 or above
+login().catch((error) => {
+  if (error.response?.status === 401) {
+    console.error('Wrong credentials, or your session has expired.');
+    return;
+  }
+  console.error(error.message);
+});
