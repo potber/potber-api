@@ -15,6 +15,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - Invalid bookmark requests and too long recipient names are rejected with `400`
 - Send security headers with every response
 
+### Chores
+
+- Ship a smaller container image without build tools and development packages
+
 ## [3.6.0] - 2026-12-25
 
 ### Changed

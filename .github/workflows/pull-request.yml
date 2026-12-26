@@ -46,6 +46,25 @@ jobs:
       - name: Dead-code gate
         run: npm run dead-code
 
+  # Builds the image and starts it. The image is otherwise only built after
+  # merging, when staging gets deployed.
+  image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t potber-api .
+      - name: Start image and check health
+        run: |
+          docker run -d --name potber-api -p 3000:3000 \
+            -e AUTH_JWT_SECRET="$(openssl rand -hex 32)" \
+            -e USER_CONFIG_DATABASE_URL=file:/data/test.db \
+            potber-api
+          curl -sSf --retry 30 --retry-delay 1 --retry-all-errors http://localhost:3000/healthz \
+            || { docker logs potber-api; exit 1; }
+
   # Posts a coverage summary (with the change against the base branch) as a
   # PR comment. Third-party action, pinned to the v2.3.1 commit because it
   # gets write access to pull requests.
