@@ -1,4 +1,11 @@
-node_modules
-dist
-.git
-.env*
+# Only the listed files are available to the image build.
+*
+!package.json
+!package-lock.json
+!nest-cli.json
+!tsconfig.json
+!tsconfig.build.json
+!src
+**/*.spec.ts
+**/*.spec.includes.ts
+**/*.test.ts
