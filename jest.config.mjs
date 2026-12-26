@@ -30,7 +30,7 @@ const config = {
     ],
   },
   transformIgnorePatterns: [
-    '/node_modules/(?!(msw|@open-draft|until-async|rettime)/)',
+    '/node_modules/(?!(msw|@open-draft|until-async|rettime|he)/)',
   ],
   collectCoverageFrom: ['src/**/*.(t|j)s', 'src/*app*.(t|j)s'],
   coverageDirectory: '../coverage',
