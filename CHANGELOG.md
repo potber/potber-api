@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [Unreleased]
+
+### Fixed
+
+- Saving a post reports that it was saved even if it cannot be retrieved afterwards
+
 ## [3.6.1] - 2026-12-25
 
 ### Fixed

@@ -1,9 +1,14 @@
 import {
   ConflictException,
   ForbiddenException,
+  InternalServerErrorException,
   NotFoundException,
 } from '@nestjs/common';
 import { appExceptions } from 'src/config/app.exceptions';
+
+const savedButNotRetrieved = new InternalServerErrorException(
+  'The post was saved, but could not be retrieved.',
+);
 
 export const postsExceptions = {
   findById: {
@@ -14,6 +19,7 @@ export const postsExceptions = {
     notfound: new NotFoundException(),
   },
   create: {
+    savedButNotRetrieved,
     unauthorized: appExceptions.unauthorized,
     validationFailure: appExceptions.validationFailure,
     unknown: appExceptions.unknown,
@@ -22,6 +28,7 @@ export const postsExceptions = {
     threadIsHidden: new ForbiddenException('Cannot post in a hidden thread.'),
   },
   update: {
+    savedButNotRetrieved,
     validationFailure: appExceptions.validationFailure,
     unauthorized: appExceptions.unauthorized,
     unknown: appExceptions.unknown,

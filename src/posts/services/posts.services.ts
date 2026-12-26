@@ -202,35 +202,25 @@ export class PostsService {
    * @param text The response text.
    * @returns An object containing the post's id and threadId.
    */
-  processCreateOrEditResponse(
-    text: string,
-  ): { id: string; threadId: string } | null {
-    if (/Antwort erstellt/.test(text) || /Antwort wurde editiert/.test(text)) {
-      // Attempt to retrieve and return the post id
-      const postIdMatches = text.match(/(?:(PID=)(\d*)(#))/);
-      const threadIdMatches = text.match(/(?:(TID=)(\d*)(&))/);
-      if (
-        postIdMatches &&
-        postIdMatches.length >= 3 &&
-        threadIdMatches &&
-        threadIdMatches.length >= 3
-      ) {
-        const id = postIdMatches[2] as string;
-        const threadId = threadIdMatches[2] as string;
-        return {
-          id,
-          threadId,
-        };
-      } else return null;
-    } else {
-      if (new RegExp(/Du postest zu viel in zu kurzer Zeit/).test(text)) {
-        throw postsExceptions.create.tooManyRequests;
-      } else if (/Dieser Thread ist geschlossen/.test(text)) {
-        throw postsExceptions.create.threadIsClosed;
-      } else {
-        throw postsExceptions.create.unknown;
-      }
+  processCreateOrEditResponse(text: string): { id: string; threadId: string } {
+    if (!/Antwort erstellt|Antwort wurde editiert/.test(text)) {
+      this.throwSubmitError(text);
     }
+    const id = text.match(/PID=(\d+)#/)?.[1];
+    const threadId = text.match(/TID=(\d+)&/)?.[1];
+    // Tell clients that the post exists, so that users don't submit it again.
+    if (!id || !threadId) throw postsExceptions.create.savedButNotRetrieved;
+    return { id, threadId };
+  }
+
+  private throwSubmitError(text: string): never {
+    if (/Du postest zu viel in zu kurzer Zeit/.test(text)) {
+      throw postsExceptions.create.tooManyRequests;
+    }
+    if (/Dieser Thread ist geschlossen/.test(text)) {
+      throw postsExceptions.create.threadIsClosed;
+    }
+    throw postsExceptions.create.unknown;
   }
 
   /**
