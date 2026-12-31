@@ -42,7 +42,7 @@ function encodeCharacter(char: string): string {
 
 /**
  * Encodes a text for which the forum does not convert codes such as `&#8364;`. This applies to
- * private messages and the titles of posts, but not to the text of posts.
+ * private messages and the titles of posts and threads, but not to the text of posts.
  */
 export function encodePlainText(input: string): string {
   const text = REPLACEMENTS.reduce(
