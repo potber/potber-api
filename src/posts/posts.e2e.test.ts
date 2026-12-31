@@ -57,7 +57,7 @@ describe('Posts | e2e', () => {
       mockForum(`${test.confirmation} ${link}`);
       const response = await send({
         ...post,
-        title: 'Für & wider',
+        title: 'Für & wider 5 €',
         icon: '37',
         message: 'a=b & c+d 🦁',
         convertUrls: false,
@@ -75,7 +75,7 @@ describe('Posts | e2e', () => {
       expect(submissions[0].url.search).toBe(test.query);
       expect(submissions[0].body.split('&')).toEqual([
         'token=abc123',
-        `${test.prefix}_title=F%FCr %26 wider`,
+        `${test.prefix}_title=F%FCr %26 wider 5 %A4`,
         `${test.prefix}_icon=37`,
         'message=a=b %26 c%2Bd %26%23129409%3B',
         `${test.prefix}_converturls=0`,

@@ -1,9 +1,6 @@
-import {
-  decodeCharacterCodes,
-  encodePrivateMessage,
-} from './private-message.encoding';
+import { decodeCharacterCodes, encodePlainText } from './plain-text.encoding';
 
-describe('Encoding | private messages', () => {
+describe('Encoding | plain text', () => {
   it.each([
     ['ASCII characters', 'Hello (World)!\n', 'Hello (World)!\n'],
     ['form control characters', '100% a+b & %20', '100%25 a%2Bb %26 %2520'],
@@ -14,7 +11,7 @@ describe('Encoding | private messages', () => {
     ['typographic characters', '„a“ ‚b‘ c’s – d…', `"a" 'b' c's - d...`],
     ['non-breaking spaces', 'a\u00a0b', 'a b'],
   ])('should encode %s', (_name, input, expected) => {
-    expect(encodePrivateMessage(input)).toBe(expected);
+    expect(encodePlainText(input)).toBe(expected);
   });
 
   it('should decode the codes of characters that the forum cannot store', () => {

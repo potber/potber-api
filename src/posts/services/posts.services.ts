@@ -11,6 +11,7 @@ import { PostPreviewResource } from '../resources/post.preview.resource';
 import { PostReadResource } from '../resources/post.read.resource';
 import type { ThreadsService } from 'src/threads/services/threads.service';
 import { EncodingService } from 'src/encoding/encoding.service';
+import { encodePlainText } from 'src/encoding/plain-text.encoding';
 import { parseAvatarUrl } from 'src/utility/forum.utility';
 import { PostQuoteResource } from '../resources/post.quote.resource';
 import { THREADS_SERVICE } from 'src/threads/threads.tokens';
@@ -177,9 +178,7 @@ export class PostsService {
     const keyValuePairs = [];
     keyValuePairs.push(`token=${token}`);
     keyValuePairs.push(
-      `${prefix}_title=${
-        post.title ? this.encodingService.encodeText(post.title) : ''
-      }`,
+      `${prefix}_title=${post.title ? encodePlainText(post.title) : ''}`,
     );
     keyValuePairs.push(`${prefix}_icon=${post.icon ? post.icon : '0'}`);
     keyValuePairs.push(

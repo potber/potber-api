@@ -6,8 +6,8 @@ import { sanitizeError } from 'src/log/log.utils';
 import { EncodingService } from 'src/encoding/encoding.service';
 import {
   decodeCharacterCodes,
-  encodePrivateMessage,
-} from 'src/encoding/private-message.encoding';
+  encodePlainText,
+} from 'src/encoding/plain-text.encoding';
 import { SessionResource } from 'src/auth/resources/session.resource';
 import { privateMessagesRegex } from '../config/private-messages.regex';
 import { PrivateMessageFolder } from '../types';
@@ -503,11 +503,11 @@ export class PrivateMessagesService {
     const url = `${forumConfig.FORUM_URL}pm/?a=6`;
     const payload = this.httpService.createFormDataPayload({
       rcpts: '0',
-      rcpt: encodePrivateMessage(message.recipientName),
-      subj: encodePrivateMessage(message.title),
-      msg: encodePrivateMessage(message.content),
+      rcpt: encodePlainText(message.recipientName),
+      subj: encodePlainText(message.title),
+      msg: encodePlainText(message.content),
       mf_sc: message.saveCopy ? '1' : '0',
-      submit: encodePrivateMessage('Senden »'),
+      submit: encodePlainText('Senden »'),
     });
     const { data } = await this.httpService.post(url, payload, {
       cookie: session.cookie,

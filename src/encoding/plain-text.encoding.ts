@@ -40,8 +40,11 @@ function encodeCharacter(char: string): string {
   return char;
 }
 
-/** Encodes the title or text of a private message for a form of the forum. */
-export function encodePrivateMessage(input: string): string {
+/**
+ * Encodes a text for which the forum does not convert codes such as `&#8364;`. This applies to
+ * private messages and the titles of posts, but not to the text of posts.
+ */
+export function encodePlainText(input: string): string {
   const text = REPLACEMENTS.reduce(
     (result, [pattern, replacement]) => result.replace(pattern, replacement),
     input,
@@ -50,8 +53,7 @@ export function encodePrivateMessage(input: string): string {
 }
 
 /**
- * In contrast to posts, the forum shows codes such as `&#128512;` in private messages as text.
- * Turns them back into the original characters. Codes of ASCII characters remain, because they
+ * The forum shows codes such as `&#128512;` in private messages as text. Turns them back into the original characters. Codes of ASCII characters remain, because they
  * could otherwise become HTML.
  */
 export function decodeCharacterCodes(input: string): string {
