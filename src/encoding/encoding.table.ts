@@ -4,6 +4,8 @@ export interface EncodingEntry {
 }
 
 export const ENCODING_TABLE = [
+  // Must come first, otherwise it would encode the results of the other entries again.
+  { decoded: '%', encoded: '%25' },
   { decoded: '+', encoded: '%2B' },
   { decoded: '&', encoded: '%26' },
   { decoded: '¡', encoded: '%A1' },

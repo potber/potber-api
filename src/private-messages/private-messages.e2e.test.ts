@@ -3,6 +3,7 @@ import { PrivateMessagesModule } from './private-messages.module';
 import { privateMessagesHandlers } from 'test/msw/handlers/private-messages/private-messages.handlers';
 import { fakeRequest } from 'test/helpers/fake-request';
 import { forumConfig } from 'src/config/forum.config';
+import { http, HttpResponse } from 'msw';
 
 describe('Private Messages | e2e', () => {
   let container: TestContainer;
@@ -418,6 +419,29 @@ describe('Private Messages | e2e', () => {
         content: 'This is Houston!',
       });
       expect(response.status).toBe(401);
+    });
+
+    it('should send the text to the forum unchanged', async () => {
+      const bodies: string[] = [];
+      container.mockServer.use(
+        http.post(`${forumConfig.FORUM_URL}pm`, async ({ request }) => {
+          bodies.push(await request.text());
+          return HttpResponse.text('gesendet... fertig.');
+        }),
+      );
+      await fakeRequest(container.app, 'POST', '/privateMessages').send({
+        recipientName: 'Foo',
+        title: '50%20',
+        content: 'https://example.com/a%20b',
+      });
+      expect(bodies[0].split('&')).toEqual([
+        'rcpts=0',
+        'rcpt=Foo',
+        'subj=50%2520',
+        'msg=https://example.com/a%2520b',
+        'mf_sc=0',
+        'submit=Senden %BB',
+      ]);
     });
 
     it('should return 400 due to a too long recipient name', async () => {
