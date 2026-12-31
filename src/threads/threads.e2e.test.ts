@@ -32,14 +32,14 @@ describe('Threads | e2e', () => {
       );
       await fakeRequest(container.app, 'POST', '/threads').send({
         boardId: '75',
-        title: 'ä 100%',
+        title: 'ä 100% €',
         tags: ['a', 'b'],
         openingPost: { title: 'a+b & €', message: 'c´est ½ 😀', icon: '37' },
       });
       const fields = body.split('&');
-      expect(fields).toContain('thread_title=%E4 100%25');
-      expect(fields).toContain('thread_subtitle=a%2Bb %26 %26%238364%3B');
-      expect(fields).toContain('thread_tags=a%2B%2Bb');
+      expect(fields).toContain('thread_title=%E4 100%25 %A4');
+      expect(fields).toContain('thread_subtitle=a%2Bb %26 %A4');
+      expect(fields).toContain('thread_tags=a  b');
       expect(fields).toContain(
         'message=c%26%23180%3Best %26%23189%3B %26%23128512%3B',
       );

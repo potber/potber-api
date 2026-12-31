@@ -8,6 +8,7 @@ import { Element, XmlJsService } from 'src/xml-api/xml-js.service';
 import { ThreadReadResource } from '../resources/thread.read.resource';
 import { ThreadPageResource } from '../resources/thread-page.resource';
 import { EncodingService } from 'src/encoding/encoding.service';
+import { encodePlainText } from 'src/encoding/plain-text.encoding';
 import { ThreadCreateResource } from '../resources/thread.create.resource';
 import { threadsExceptions } from '../config/threads.exceptions';
 
@@ -210,15 +211,15 @@ export class ThreadsService {
     const token = await this.httpService.getSecurityToken(tokenUrl, session);
 
     const url = `${forumConfig.FORUM_URL}newthread.php`;
-    const encode = (text: string) => this.encodingService.encodeText(text);
     const payload = this.httpService.createFormDataPayload({
       BID: thread.boardId,
       token,
-      thread_title: encode(thread.title),
-      thread_subtitle: encode(thread.openingPost.title ?? ''),
-      thread_tags: encode(thread.tags.join('++')),
+      thread_title: encodePlainText(thread.title),
+      thread_subtitle: encodePlainText(thread.openingPost.title ?? ''),
+      // The forum separates tags with two spaces
+      thread_tags: encodePlainText(thread.tags.join('  ')),
       thread_icon: thread.openingPost.icon ?? '0',
-      message: encode(thread.openingPost.message),
+      message: this.encodingService.encodeText(thread.openingPost.message),
       thread_converturls: thread.openingPost.convertUrls ? '1' : '0',
       thread_disablebbcode: thread.openingPost.disableBbCode ? '1' : '0',
       thread_disablesmilies: thread.openingPost.disableEmojis ? '1' : '0',
