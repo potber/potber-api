@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [Unreleased]
+
+### Fixed
+
+- Bookmarking a post twice returns the existing bookmark instead of an error
+
 ## [3.6.1] - 2026-12-25
 
 ### Fixed
