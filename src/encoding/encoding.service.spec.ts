@@ -45,6 +45,13 @@ describe('Encoding | EncodingService', () => {
     });
   });
 
+  it('should send characters that ISO-8859-15 does not contain as codes', () => {
+    const codes = [...'¤¦¨´¸¼½¾']
+      .map((char) => `%26%23${char.codePointAt(0)}%3B`)
+      .join('');
+    expect(encodingService.encodeText('¤¦¨´¸¼½¾')).toBe(codes);
+  });
+
   describe('percent signs', () => {
     /** Decodes a form value like the forum does. */
     const receive = (value: string) =>
