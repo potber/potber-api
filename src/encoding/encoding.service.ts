@@ -2,6 +2,13 @@ import { Injectable } from '@nestjs/common';
 import * as he from 'he';
 import { EncodingEntry, ENCODING_TABLE } from './encoding.table';
 
+// The forum uses ISO-8859-15, where the bytes of these characters mean others, such as `Ž` for `´`.
+const MISSING_IN_LATIN_9 = '¤¦¨´¸¼½¾';
+
+const TEXT_ENCODING_TABLE = ENCODING_TABLE.filter(
+  ({ decoded }) => !MISSING_IN_LATIN_9.includes(decoded),
+);
+
 @Injectable()
 export class EncodingService {
   encodingTable: EncodingEntry[] = ENCODING_TABLE;
@@ -25,7 +32,7 @@ export class EncodingService {
   encodeText(input: string) {
     let result = input;
     // Encode to latin-9
-    result = this.encode(result);
+    result = this.encode(result, TEXT_ENCODING_TABLE);
     // Escape special characters to HTML
     result = this.escapeHtml(result);
     return result;
@@ -45,11 +52,12 @@ export class EncodingService {
   /**
    * Encodes all characters according to the encoding table.
    * @param input The input string
+   * @param table (optional) The encoding table.
    * @returns The encoded result.
    */
-  encode(input: string) {
+  encode(input: string, table: EncodingEntry[] = this.encodingTable) {
     let result = input;
-    for (const encodingEntry of this.encodingTable) {
+    for (const encodingEntry of table) {
       result = result.replaceAll(encodingEntry.decoded, encodingEntry.encoded);
     }
     return result;

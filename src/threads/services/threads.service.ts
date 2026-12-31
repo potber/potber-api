@@ -210,25 +210,20 @@ export class ThreadsService {
     const token = await this.httpService.getSecurityToken(tokenUrl, session);
 
     const url = `${forumConfig.FORUM_URL}newthread.php`;
-    const payload = this.httpService.createFormDataPayload(
-      {
-        BID: thread.boardId,
-        token,
-        thread_title: thread.title,
-        thread_subtitle: thread.openingPost.title ?? '',
-        thread_tags: thread.tags.length > 0 ? thread.tags.join('++') : '',
-        thread_icon: thread.openingPost.icon ?? '0',
-        message: thread.openingPost.message,
-        thread_converturls: thread.openingPost.convertUrls ? '1' : '0',
-        thread_disablebbcode: thread.openingPost.disableBbCode ? '1' : '0',
-        thread_disablesmilies: thread.openingPost.disableEmojis ? '1' : '0',
-        submit: 'Eintragen',
-      },
-      {
-        encode: true,
-        escapeHtml: true,
-      },
-    );
+    const encode = (text: string) => this.encodingService.encodeText(text);
+    const payload = this.httpService.createFormDataPayload({
+      BID: thread.boardId,
+      token,
+      thread_title: encode(thread.title),
+      thread_subtitle: encode(thread.openingPost.title ?? ''),
+      thread_tags: encode(thread.tags.join('++')),
+      thread_icon: thread.openingPost.icon ?? '0',
+      message: encode(thread.openingPost.message),
+      thread_converturls: thread.openingPost.convertUrls ? '1' : '0',
+      thread_disablebbcode: thread.openingPost.disableBbCode ? '1' : '0',
+      thread_disablesmilies: thread.openingPost.disableEmojis ? '1' : '0',
+      submit: 'Eintragen',
+    });
 
     const { data } = await this.httpService.post(url, payload, {
       cookie: session.cookie,
