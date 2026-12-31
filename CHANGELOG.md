@@ -4,11 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
-## [Unreleased]
+## [3.6.2] - 2026-12-31
 
 ### Fixed
 
 - Bookmarking a post twice returns the existing bookmark instead of an error
+- Percent signs in posts, private messages and passwords are no longer changed
+- Special characters such as `€`, `´` and `½` appear correctly on the website of the forum. This applies to posts, threads, titles and private messages
+- Emojis in private messages can be read again through the API
+- The tags of a new thread are no longer merged into a single one
+- If a post was saved but cannot be retrieved, the error message says so
+
+### Chores
+
+- Update dependencies
 
 ## [3.6.1] - 2026-12-25
 
