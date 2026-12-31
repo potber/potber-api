@@ -4,6 +4,10 @@ import { forumConfig } from 'src/config/forum.config';
 import { HttpService } from 'src/http/http.service';
 import { sanitizeError } from 'src/log/log.utils';
 import { EncodingService } from 'src/encoding/encoding.service';
+import {
+  decodeCharacterCodes,
+  encodePrivateMessage,
+} from 'src/encoding/private-message.encoding';
 import { SessionResource } from 'src/auth/resources/session.resource';
 import { privateMessagesRegex } from '../config/private-messages.regex';
 import { PrivateMessageFolder } from '../types';
@@ -184,7 +188,7 @@ export class PrivateMessagesService {
     if (!titleMatches || titleMatches.length < 2) {
       throw new Error('Unable to retrieve message title.');
     }
-    const title = this.encodingService.decodeText(titleMatches[1]);
+    const title = this.decode(titleMatches[1]);
     const dateMatches = html.match(privateMessagesRegex.list.date);
     if (!dateMatches || dateMatches.length < 2) {
       throw new Error('Unable to retrieve message date.');
@@ -275,7 +279,7 @@ export class PrivateMessagesService {
     if (!titleMatches || titleMatches.length < 1) {
       throw new Error('Unable to retrieve message title.');
     }
-    const title = titleMatches[1];
+    const title = this.decode(titleMatches[1]);
     const folderMatches = html.match(privateMessagesRegex.message.folder);
     if (!folderMatches || folderMatches.length < 1) {
       throw new Error('Unable to retrieve message folder.');
@@ -298,7 +302,7 @@ export class PrivateMessagesService {
     if (!contentMatches || contentMatches.length < 1) {
       throw new Error('unable to retrieve message content.');
     }
-    const content = this.encodingService.unescapeHtml(contentMatches[1]);
+    const content = this.decode(contentMatches[1]);
     const unreadMatches = html.match(privateMessagesRegex.message.unread);
     const unread = isDefined(unreadMatches);
     const importantMatches = html.match(privateMessagesRegex.message.important);
@@ -396,8 +400,8 @@ export class PrivateMessagesService {
     const recipientName = this.encodingService.decodeText(
       recipientNameMatches[1],
     );
-    const title = titleMatches[1];
-    const content = this.encodingService.decodeText(contentMatches[1]);
+    const title = this.decode(titleMatches[1]);
+    const content = this.decode(contentMatches[1]);
     const body: PrivateMessageSendResource = {
       recipientName: options?.includeRecipientName ? recipientName : '',
       title,
@@ -486,6 +490,10 @@ export class PrivateMessagesService {
     }
   }
 
+  private decode(text: string): string {
+    return decodeCharacterCodes(this.encodingService.decodeText(text));
+  }
+
   /**
    * Creates and sends a new private message.
    * @param message The message.
@@ -493,21 +501,14 @@ export class PrivateMessagesService {
    */
   async send(message: PrivateMessageSendResource, session: SessionResource) {
     const url = `${forumConfig.FORUM_URL}pm/?a=6`;
-    const payload = this.httpService.createFormDataPayload(
-      {
-        rcpts: '0',
-        rcpt: message.recipientName,
-        subj: message.title,
-        msg: message.content,
-        mf_sc: message.saveCopy ? '1' : '0',
-        submit: 'Senden »',
-      },
-      {
-        encode: true,
-        escapeHtml: false,
-        replaceUnsupportedCharacters: true,
-      },
-    );
+    const payload = this.httpService.createFormDataPayload({
+      rcpts: '0',
+      rcpt: encodePrivateMessage(message.recipientName),
+      subj: encodePrivateMessage(message.title),
+      msg: encodePrivateMessage(message.content),
+      mf_sc: message.saveCopy ? '1' : '0',
+      submit: encodePrivateMessage('Senden »'),
+    });
     const { data } = await this.httpService.post(url, payload, {
       cookie: session.cookie,
       decode: true,

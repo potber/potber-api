@@ -122,21 +122,17 @@ export class HttpService {
     options?: {
       encode?: boolean;
       escapeHtml?: boolean;
-      replaceUnsupportedCharacters?: boolean;
     },
   ): string {
     let payload = '';
     const fields = data as Record<string, unknown>;
-    // eslint-disable-next-line complexity -- grandfathered legacy hotspot; keep new code under threshold
+
     Object.keys(fields).forEach((key, index) => {
       if (index >= 1) payload += '&';
       const raw = fields[key];
       if (raw) {
         if (typeof raw === 'string' && options?.encode) {
           let value = raw;
-          if (options?.replaceUnsupportedCharacters) {
-            value = this.encodingService.replaceUnsupportedCharacters(value);
-          }
           if (options?.encode) {
             value = this.encodingService.encode(value);
           }

@@ -489,6 +489,25 @@ describe('Private Messages | e2e', () => {
       );
     });
 
+    it('should send special characters in the encoding of the forum', async () => {
+      const bodies: string[] = [];
+      container.mockServer.use(
+        http.post(`${forumConfig.FORUM_URL}pm`, async ({ request }) => {
+          bodies.push(await request.text());
+          return HttpResponse.text('gesendet... fertig.');
+        }),
+      );
+      await fakeRequest(container.app, 'POST', '/privateMessages').send({
+        recipientName: 'Müller',
+        title: '5 € 😀',
+        content: '„Zitat“ …',
+      });
+      const fields = bodies[0].split('&');
+      expect(fields).toContain('rcpt=M%FCller');
+      expect(fields).toContain('subj=5 %A4 %26%23128512%3B');
+      expect(fields).toContain('msg="Zitat" ...');
+    });
+
     it('should return 400 due to an invalid recipient name', async () => {
       container.mockServer.use(...privateMessagesHandlers.send.invalidUser);
       const request = fakeRequest(container.app, 'POST', '/privateMessages');
