@@ -37,7 +37,7 @@
     ]
   },
   "dependencies": {
-    "@libsql/client": "^0.17.4",
+    "@libsql/client": "^0.18.0",
     "@nanogiants/nestjs-swagger-api-exception-decorator": "^1.7.4",
     "@nestjs/axios": "^4.0.1",
     "@nestjs/common": "11.1.29",
